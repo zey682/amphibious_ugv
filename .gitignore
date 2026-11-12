@@ -4,3 +4,6 @@ log/
 generated/
 __pycache__/
 *.pyc
+build_clean/
+install_clean/
+log_clean/

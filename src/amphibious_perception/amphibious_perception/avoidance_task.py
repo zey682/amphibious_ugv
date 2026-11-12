@@ -16,6 +16,7 @@ class AvoidanceTask(Node):
         super().__init__('avoidance_task');self.declare_parameter('output','/evidence/08_视觉闭环/数据/视觉开启01');self.out=Path(self.get_parameter('output').value);self.out.mkdir(parents=True,exist_ok=True)
         self.log=(self.out/'navigation_events.jsonl').open('w');self.map=None;self.point=None;self.state='line';self.sent=False;self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.hold=self.create_publisher(Bool,'/line/hold',10);self.status=self.create_publisher(String,'/avoidance/state',10);self.client=ActionClient(self,NavigateToPose,'navigate_to_pose')
+        self.ready=False;self.create_subscription(Bool,'/line/ready',lambda m:setattr(self,'ready',m.data),10)
         self.create_subscription(OccupancyGrid,'/global_costmap/costmap',lambda m:setattr(self,'map',m),10);self.create_subscription(PointStamped,'/vision/cone_center',lambda m:setattr(self,'point',m),10);self.create_timer(.1,self.tick)
     def event(self,**data):data['t']=self.get_clock().now().nanoseconds*1e-9;self.log.write(json.dumps(data)+'\n');self.log.flush();self.get_logger().info(json.dumps(data))
     def tick(self):
@@ -26,7 +27,7 @@ class AvoidanceTask(Node):
                 if self.map:
                     info=self.map.info;x=int((p.point.x-info.origin.position.x)/info.resolution);y=int((p.point.y-info.origin.position.y)/info.resolution)
                     if 0<=x<info.width and 0<=y<info.height:cost=self.map.data[y*info.width+x]
-                if cost is not None and cost>=99 and self.client.server_is_ready():
+                if cost is not None and cost>=99 and self.ready and self.client.server_is_ready():
                     goal=NavigateToPose.Goal();goal.pose.header.frame_id='map';goal.pose.header.stamp=self.get_clock().now().to_msg();goal.pose.pose.position.x=3.68;goal.pose.pose.position.y=2.44;goal.pose.pose.orientation.z=math.sin(1.17/2);goal.pose.pose.orientation.w=math.cos(1.17/2)
                     self.sent=True;self.state='navigating';self.event(event='goal_sent',observed_cost=cost,cone_map=[p.point.x,p.point.y],goal_map=[3.68,2.44,1.17]);self.client.send_goal_async(goal).add_done_callback(self.accepted)
             except Exception:pass

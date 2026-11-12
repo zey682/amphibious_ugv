@@ -24,6 +24,7 @@ class LineFollower(Node):
         self.hold=False;self.create_subscription(Bool,'/line/hold',lambda m:setattr(self,'hold',m.data),10)
         self.k=None;self.truth=None;self.start=None;self.prev=None;self.distance=0.;self.start_time=None;self.last_frame=-1.;self.last_image=0.;self.cmd=Twist();self.state='waiting';self.error=float('nan');self.saved=False;self.lost_frames=0
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
+        self.ready=self.create_publisher(Bool,'/line/ready',10)
         self.pub=self.create_publisher(Twist,'/cmd_vel/line',10);self.status=self.create_publisher(String,'/line/state',10);self.error_pub=self.create_publisher(Float64,'/line/error',10);self.path_pub=self.create_publisher(RosPath,'/trajectory',10);self.path=RosPath();self.path.header.frame_id='map'
         self.create_subscription(CameraInfo,'/rgb_0/camera_info',lambda m:setattr(self,'k',m.k),qos_profile_sensor_data)
         self.create_subscription(Image,'/rgb_0/image',self.image,qos_profile_sensor_data)
@@ -58,7 +59,7 @@ class LineFollower(Node):
         now=self.now();mx=my=angle=rd=ry=float('nan')
         try:
             tf=self.buffer.lookup_transform('map','base_link',rclpy.time.Time());mx=tf.transform.translation.x;my=tf.transform.translation.y;angle=yaw(tf.transform.rotation)
-            if self.start is None and self.state=='tracking':self.start=(mx,my,angle);self.start_time=now
+            if self.start is None:self.start=(mx,my,angle);self.start_time=now
             if self.prev is not None:self.distance+=math.hypot(mx-self.prev[0],my-self.prev[1])
             self.prev=(mx,my)
             pose=PoseStamped();pose.header=tf.header;pose.pose.position.x=mx;pose.pose.position.y=my;pose.pose.orientation=tf.transform.rotation
@@ -76,6 +77,7 @@ class LineFollower(Node):
                 (self.out/'summary.json').write_text(json.dumps(result,indent=2));self.file.flush();self.saved=True;self.get_logger().info(json.dumps(result))
         if self.start is None:self.cmd=Twist();self.state='waiting_for_map'
         if self.hold:self.cmd=Twist();self.state='navigation_hold'
+        self.ready.publish(Bool(data=self.start is not None))
         self.pub.publish(self.cmd);self.status.publish(String(data=self.state));self.error_pub.publish(Float64(data=float(self.error)))
         if self.truth:
             p=self.truth.pose.pose;t=self.truth.twist.twist

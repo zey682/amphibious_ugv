@@ -156,7 +156,7 @@
   gz_type_name: gz.msgs.IMU
   direction: GZ_TO_ROS
 - ros_topic_name: /cone/contacts
-  gz_topic_name: /cone/contacts
+  gz_topic_name: /world/cone_course/model/orange_cone/link/link/sensor/cone_contact/contact
   ros_type_name: ros_gz_interfaces/msg/Contacts
   gz_type_name: gz.msgs.Contacts
   direction: GZ_TO_ROS
