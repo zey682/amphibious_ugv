@@ -8,10 +8,11 @@ from rclpy.qos import qos_profile_sensor_data
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from std_msgs.msg import Float64
-p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--water',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--water',action='store_true');p.add_argument('--shore',action='store_true');args=p.parse_args()
 out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 sequence=[('settle',3,0,0),('forward',5,.5,0),('stop',2,0,0),('reverse',3,-.3,0),('stop2',2,0,0),('left_turn',3,0,.4),('stop3',2,0,0),('curve',3,.35,.25),('final_stop',3,0,0)]
 if args.water:sequence=[('float_settle',15,0,0),('water_forward',5,.4,0),('water_stop',6,0,0),('water_turn',4,0,.3),('water_final_stop',8,0,0)]
+if args.shore:sequence=[('shore_settle',4,0,0),('enter_water',18,.4,0),('float_coast',6,0,0),('reverse_to_shore',26,-.4,0),('shore_stop',4,0,0)]
 rclpy.init();node=Node('motion_trial',parameter_overrides=[Parameter('use_sim_time',value=True)])
 pub=node.create_publisher(Twist,'/cmd_vel/manual',10);rows=[];state={'phase':'waiting','v':0.,'w':0.,'fraction':0.,'buoyancy':0.};start=None;phase_index=0;phase_start=0;previous=-1;deadline=time.monotonic()+160
 

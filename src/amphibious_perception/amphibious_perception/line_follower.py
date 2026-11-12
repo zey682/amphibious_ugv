@@ -10,7 +10,7 @@ from sensor_msgs.msg import Image,CameraInfo
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry,Path as RosPath
 from geometry_msgs.msg import PoseStamped
-from std_msgs.msg import String,Float64
+from std_msgs.msg import String,Float64,Bool
 from tf2_ros import Buffer,TransformListener
 
 def yaw(q):return math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
@@ -18,9 +18,10 @@ def wrap(a):return math.atan2(math.sin(a),math.cos(a))
 class LineFollower(Node):
     def __init__(self):
         super().__init__('line_follower')
-        for name,value in [('speed',0.45),('lookahead',1.7),('output','/evidence/07_自主巡线/数据/巡线01'),('stop_after_lap',True)]:self.declare_parameter(name,value)
+        for name,value in [('speed',0.45),('lookahead',1.7),('output','/evidence/07_自主巡线/数据/巡线01'),('stop_after_lap',True),('localization_source','slam_toolbox')]:self.declare_parameter(name,value)
         self.out=Path(self.get_parameter('output').value);self.out.mkdir(parents=True,exist_ok=True)
         self.file=(self.out/'telemetry.csv').open('w');self.csv=csv.writer(self.file);self.csv.writerow(['t','x','y','z','yaw','u','v','r','line_y_m','cmd_v','cmd_w','map_x','map_y','return_distance','return_yaw','state'])
+        self.hold=False;self.create_subscription(Bool,'/line/hold',lambda m:setattr(self,'hold',m.data),10)
         self.k=None;self.truth=None;self.start=None;self.prev=None;self.distance=0.;self.start_time=None;self.last_frame=-1.;self.last_image=0.;self.cmd=Twist();self.state='waiting';self.error=float('nan');self.saved=False;self.lost_frames=0
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.pub=self.create_publisher(Twist,'/cmd_vel/line',10);self.status=self.create_publisher(String,'/line/state',10);self.error_pub=self.create_publisher(Float64,'/line/error',10);self.path_pub=self.create_publisher(RosPath,'/trajectory',10);self.path=RosPath();self.path.header.frame_id='map'
@@ -71,9 +72,10 @@ class LineFollower(Node):
         if self.state=='complete':
             self.cmd=Twist()
             if not self.saved:
-                result={'state':self.state,'elapsed_sim_seconds':now-(self.start_time or now),'map_return_distance_m':rd,'map_return_yaw_rad':ry,'mapped_distance_m':self.distance,'lost_frames':self.lost_frames,'control_source':'rgb_0 ground-plane projection','completion_source':'slam_toolbox map-to-base transform'}
+                result={'state':self.state,'elapsed_sim_seconds':now-(self.start_time or now),'map_return_distance_m':rd,'map_return_yaw_rad':ry,'mapped_distance_m':self.distance,'lost_frames':self.lost_frames,'control_source':'rgb_0 ground-plane projection','completion_source':self.get_parameter('localization_source').value+' map-to-base transform'}
                 (self.out/'summary.json').write_text(json.dumps(result,indent=2));self.file.flush();self.saved=True;self.get_logger().info(json.dumps(result))
         if self.start is None:self.cmd=Twist();self.state='waiting_for_map'
+        if self.hold:self.cmd=Twist();self.state='navigation_hold'
         self.pub.publish(self.cmd);self.status.publish(String(data=self.state));self.error_pub.publish(Float64(data=float(self.error)))
         if self.truth:
             p=self.truth.pose.pose;t=self.truth.twist.twist

@@ -2,7 +2,7 @@ import argparse,subprocess,os,math
 from pathlib import Path
 import xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--sensors',action='store_true');p.add_argument('--profile',default='debug');p.add_argument('--pose',nargs=6,type=float,default=[-4,-4,0.05,0,0,0]);p.add_argument('--scale',type=float,default=1);p.add_argument('--name',default='course');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--sensors',action='store_true');p.add_argument('--cone',action='store_true');p.add_argument('--profile',default='debug');p.add_argument('--pose',nargs=6,type=float,default=[-4,-4,0.05,0,0,0]);p.add_argument('--scale',type=float,default=1);p.add_argument('--name',default='course');args=p.parse_args()
 generated=root/'generated';generated.mkdir(exist_ok=True)
 xacro=root/'src/amphibious_description/urdf/amphibious.urdf.xacro'
 urdf=subprocess.check_output(['xacro',str(xacro),'sensors:='+str(args.sensors).lower(),'sensor_profile:='+args.profile,'scale:='+str(args.scale)],text=True)
@@ -44,8 +44,22 @@ box('bank',[13,-5.6,.3,0,0,0],[3,1.2,.6],'0.50 0.44 0.32 1')
 angle=math.atan2(.6,3.0)
 box('water_ramp',[13,-3.5,.20,0,angle,math.pi/2],[math.hypot(3,.6),3,.20],'0.46 0.43 0.37 1')
 box('approach_ramp',[13,-8.2,.20,0,-math.atan2(.6,4),math.pi/2],[math.hypot(4,.6),3,.20],'0.46 0.43 0.37 1')
-# A cone positioned on the first straight; added to dedicated avoidance runs later.
-# Keep the baseline path clear for line and controller calibration.
+if args.cone:
+ ET.SubElement(world,'plugin',name='gz::sim::systems::Contact',filename='gz-sim-contact-system')
+ # The collision cylinder encloses the visible cone, giving conservative contact.
+ cone=ET.SubElement(world,'model',name='orange_cone');ET.SubElement(cone,'static').text='true';ET.SubElement(cone,'pose').text='2 -3.464101615 0.35 0 0 0'
+ link=ET.SubElement(cone,'link',name='link')
+ sensor=ET.SubElement(link,'sensor',name='cone_contact',type='contact');ET.SubElement(sensor,'always_on').text='true';ET.SubElement(sensor,'update_rate').text='50';ET.SubElement(sensor,'topic').text='/cone/contacts';contact=ET.SubElement(sensor,'contact');ET.SubElement(contact,'collision').text='collision'
+ collision=ET.SubElement(link,'collision',name='collision');g=ET.SubElement(collision,'geometry');c=ET.SubElement(g,'cylinder');ET.SubElement(c,'radius').text='.23';ET.SubElement(c,'length').text='.7'
+ vertices=[(.23*math.cos(i*2*math.pi/32),.23*math.sin(i*2*math.pi/32),-.35) for i in range(32)]
+ lines=['solid cone']
+ for i in range(32):
+  for triangle in [(vertices[i],vertices[(i+1)%32],(0,0,.35)),(vertices[(i+1)%32],vertices[i],(0,0,-.35))]:
+   lines+=['facet normal 0 0 0','outer loop']+['vertex '+' '.join(map(str,v)) for v in triangle]+['endloop','endfacet']
+ lines+=['endsolid cone'];meshfile=generated/'cone.stl';meshfile.write_text('\n'.join(lines))
+ visual=ET.SubElement(link,'visual',name='visual');g=ET.SubElement(visual,'geometry');mesh=ET.SubElement(g,'mesh');ET.SubElement(mesh,'uri').text=str(meshfile)
+ mat=ET.SubElement(visual,'material');ET.SubElement(mat,'ambient').text='1 .22 .015 1';ET.SubElement(mat,'diffuse').text='1 .22 .015 1'
+
 world.append(model)
 
 ET.indent(sdf,space='  ')

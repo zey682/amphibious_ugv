@@ -29,6 +29,8 @@ class WaterSystem : public gz::sim::System,
     level_ = sdf->Get<double>("water_level");
     density_ = sdf->Get<double>("fluid_density");
     separation_ = sdf->Get<double>("thruster_separation");
+    thruster_height_ = sdf->Get<double>("thruster_height", 0.13).first;
+    immersion_depth_ = sdf->Get<double>("thruster_immersion_depth", 0.08).first;
     std::istringstream limits(sdf->Get<std::string>("water_bounds"));
     limits >> xmin_ >> xmax_ >> ymin_ >> ymax_;
     if (!limits || size_.Min() <= 0 || density_ <= 0 || xmin_ >= xmax_ || ymin_ >= ymax_)
@@ -91,9 +93,9 @@ class WaterSystem : public gz::sim::System,
         pose->Rot().RotateVector(gz::math::Vector3d(
           -50 * fraction * body_w.X(), -70 * fraction * body_w.Y(), -35 * fraction * body_w.Z())));
       for (int side : {-1, 1}) {
-        const gz::math::Vector3d point(-size_.X()/2, side*separation_/2, 0.13);
+        const gz::math::Vector3d point(-size_.X()/2, side*separation_/2, thruster_height_);
         const auto world = pose->Pos() + pose->Rot().RotateVector(point);
-        const double immersed = InWater(world) ? std::clamp((level_ - world.Z()) / 0.08, 0.0, 1.0) : 0;
+        const double immersed = InWater(world) ? std::clamp((level_ - world.Z()) / immersion_depth_, 0.0, 1.0) : 0;
         const double thrust = std::clamp(90 * (command_v - body_v.X())
           - side * 75 * (command_w - body_w.Z()), -100.0, 100.0) * immersed;
         // No commanded propulsion after timeout; passive drag remains active.
@@ -120,6 +122,7 @@ class WaterSystem : public gz::sim::System,
   gz::transport::Node::Publisher fraction_pub_, force_pub_;
   gz::math::Vector3d size_, center_;
   std::mutex mutex_;
+  double thruster_height_{0.13}, immersion_depth_{0.08};
   double level_{0.35}, density_{1000}, separation_{0.54};
   double xmin_{8}, xmax_{18}, ymin_{-4}, ymax_{4};
   double command_v_{0}, command_w_{0}, command_time_{-1}, previous_time_{0}, last_publish_{-1};

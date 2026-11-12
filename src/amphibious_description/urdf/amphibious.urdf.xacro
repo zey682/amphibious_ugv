@@ -5,6 +5,7 @@
   <xacro:arg name="sensor_profile" default="debug"/>
   <xacro:property name="s" value="${float('$(arg scale)')}"/>
   <xacro:property name="v" value="${xacro.load_yaml('$(find amphibious_description)/config/vehicle.yaml')['vehicle']}"/>
+  <xacro:property name="water" value="${xacro.load_yaml('$(find amphibious_description)/config/vehicle.yaml')['water']}"/>
   <xacro:property name="L" value="${v['hull_length']*s}"/>
   <xacro:property name="W" value="${v['hull_width']*s}"/>
   <xacro:property name="H" value="${v['hull_height']*s}"/>
@@ -43,7 +44,7 @@
   <gazebo>
     <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle"><left_track><link>left_track</link></left_track><right_track><link>right_track</link></right_track><tracks_separation>${B}</tracks_separation><tracks_height>${v['track_height']*s}</tracks_height><steering_efficiency>${v['steering_efficiency']}</steering_efficiency><topic>/amphibious/cmd_vel</topic><odom_topic>/amphibious/track_odom</odom_topic><tf_topic>/amphibious/track_tf</tf_topic><frame_id>odom</frame_id><child_frame_id>base_link</child_frame_id><odom_publish_frequency>30</odom_publish_frequency></plugin>
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher"><odom_frame>world</odom_frame><robot_base_frame>base_link</robot_base_frame><odom_topic>/amphibious/ground_truth</odom_topic><odom_publish_frequency>50</odom_publish_frequency><dimensions>3</dimensions></plugin>
-    <plugin filename="libamphibious_water.so" name="amphibious::WaterSystem"><link>base_link</link><hull_size>${L} ${W} ${H}</hull_size><hull_center>0 0 ${v['hull_center_z']*s}</hull_center><water_bounds>8 18 -4 4</water_bounds><water_level>0.35</water_level><fluid_density>1000</fluid_density><thruster_separation>${0.54*s}</thruster_separation></plugin>
+    <plugin filename="libamphibious_water.so" name="amphibious::WaterSystem"><link>base_link</link><hull_size>${L} ${W} ${H}</hull_size><hull_center>0 0 ${v['hull_center_z']*s}</hull_center><water_bounds>${water['min_x']} ${water['max_x']} ${water['min_y']} ${water['max_y']}</water_bounds><water_level>${water['surface_z']}</water_level><fluid_density>${water['density']}</fluid_density><thruster_height>${0.13*s}</thruster_height><thruster_immersion_depth>${0.08*s}</thruster_immersion_depth><thruster_separation>${0.54*s}</thruster_separation></plugin>
   </gazebo>
   <xacro:include filename="sensors.xacro"/>
   <xacro:if value="$(arg sensors)"><xacro:sensor_suite profile="$(arg sensor_profile)" scale="${s}"/></xacro:if>
