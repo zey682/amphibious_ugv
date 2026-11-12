@@ -1,0 +1,130 @@
+#include <algorithm>
+#include <chrono>
+#include <mutex>
+#include <sstream>
+#include <gz/math/Vector3.hh>
+#include <gz/msgs/double.pb.h>
+#include <gz/msgs/twist.pb.h>
+#include <gz/plugin/Register.hh>
+#include <gz/sim/Link.hh>
+#include <gz/sim/Model.hh>
+#include <gz/sim/System.hh>
+#include <gz/transport/Node.hh>
+
+namespace amphibious {
+class WaterSystem : public gz::sim::System,
+                    public gz::sim::ISystemConfigure,
+                    public gz::sim::ISystemPreUpdate {
+ public:
+  void Configure(const gz::sim::Entity &entity,
+                 const std::shared_ptr<const sdf::Element> &sdf,
+                 gz::sim::EntityComponentManager &ecm,
+                 gz::sim::EventManager &) override {
+    const gz::sim::Model model(entity);
+    link_ = gz::sim::Link(model.LinkByName(ecm, sdf->Get<std::string>("link")));
+    if (!link_.Valid(ecm)) throw std::runtime_error("WaterSystem: missing hull link");
+    link_.EnableVelocityChecks(ecm);
+    size_ = sdf->Get<gz::math::Vector3d>("hull_size");
+    center_ = sdf->Get<gz::math::Vector3d>("hull_center");
+    level_ = sdf->Get<double>("water_level");
+    density_ = sdf->Get<double>("fluid_density");
+    separation_ = sdf->Get<double>("thruster_separation");
+    std::istringstream limits(sdf->Get<std::string>("water_bounds"));
+    limits >> xmin_ >> xmax_ >> ymin_ >> ymax_;
+    if (!limits || size_.Min() <= 0 || density_ <= 0 || xmin_ >= xmax_ || ymin_ >= ymax_)
+      throw std::runtime_error("WaterSystem: invalid water geometry");
+    node_.Subscribe("/amphibious/cmd_vel", &WaterSystem::OnCommand, this);
+    fraction_pub_ = node_.Advertise<gz::msgs::Double>("/amphibious/submerged_fraction");
+    force_pub_ = node_.Advertise<gz::msgs::Double>("/amphibious/buoyancy_n");
+  }
+
+  void PreUpdate(const gz::sim::UpdateInfo &info,
+                 gz::sim::EntityComponentManager &ecm) override {
+    if (info.paused) return;
+    const double now = std::chrono::duration<double>(info.simTime).count();
+    double command_v, command_w;
+    {
+      std::lock_guard<std::mutex> guard(mutex_);
+      if (now < previous_time_) { command_v_ = command_w_ = 0; fresh_ = false; }
+      if (fresh_) { command_time_ = now; fresh_ = false; }
+      command_v = now - command_time_ <= 0.5 ? command_v_ : 0;
+      command_w = now - command_time_ <= 0.5 ? command_w_ : 0;
+    }
+    previous_time_ = now;
+    const auto pose = link_.WorldPose(ecm);
+    const auto velocity = link_.WorldLinearVelocity(ecm);
+    const auto angular = link_.WorldAngularVelocity(ecm);
+    if (!pose || !velocity || !angular) return;
+    // Vertical column quadrature approximates partial submersion at moderate tilt.
+    // Each force uses its own application point, retaining roll/pitch restoration.
+    constexpr int nx = 10, ny = 6, nz = 6;
+    const double dz = size_.Z() / nz;
+    const double volume = size_.X() * size_.Y() * size_.Z() / (nx * ny * nz);
+    double wet_volume = 0, buoyancy = 0;
+    for (int ix = 0; ix < nx; ++ix) for (int iy = 0; iy < ny; ++iy)
+      for (int iz = 0; iz < nz; ++iz) {
+        gz::math::Vector3d local = center_ + gz::math::Vector3d(
+          size_.X() * ((ix + 0.5) / nx - 0.5),
+          size_.Y() * ((iy + 0.5) / ny - 0.5),
+          size_.Z() * ((iz + 0.5) / nz - 0.5));
+        const auto world = pose->Pos() + pose->Rot().RotateVector(local);
+        if (!InWater(world)) continue;
+        const double fraction = std::clamp((level_ - world.Z()) / dz + 0.5, 0.0, 1.0);
+        if (fraction <= 0) continue;
+        const double displaced = volume * fraction;
+        const double force = density_ * 9.81 * displaced;
+        wet_volume += displaced; buoyancy += force;
+        const auto point_velocity = *velocity + angular->Cross(pose->Rot().RotateVector(local));
+        // The per-volume vertical term dissipates heave without imposing a pose.
+        link_.AddWorldForce(ecm, gz::math::Vector3d(0, 0,
+          force - 650.0 * displaced * point_velocity.Z()), local);
+      }
+    const double fraction = wet_volume / (size_.X() * size_.Y() * size_.Z());
+    if (fraction > 0) {
+      const auto body_v = pose->Rot().RotateVectorReverse(*velocity);
+      const auto body_w = pose->Rot().RotateVectorReverse(*angular);
+      const gz::math::Vector3d drag_body(
+        -wet_volume * (80 * body_v.X() + 120 * std::abs(body_v.X()) * body_v.X()),
+        -wet_volume * (180 * body_v.Y() + 300 * std::abs(body_v.Y()) * body_v.Y()), 0);
+      link_.AddWorldForce(ecm, pose->Rot().RotateVector(drag_body));
+      link_.AddWorldWrench(ecm, gz::math::Vector3d::Zero,
+        pose->Rot().RotateVector(gz::math::Vector3d(
+          -50 * fraction * body_w.X(), -70 * fraction * body_w.Y(), -35 * fraction * body_w.Z())));
+      for (int side : {-1, 1}) {
+        const gz::math::Vector3d point(-size_.X()/2, side*separation_/2, 0.13);
+        const auto world = pose->Pos() + pose->Rot().RotateVector(point);
+        const double immersed = InWater(world) ? std::clamp((level_ - world.Z()) / 0.08, 0.0, 1.0) : 0;
+        const double thrust = std::clamp(90 * (command_v - body_v.X())
+          - side * 75 * (command_w - body_w.Z()), -100.0, 100.0) * immersed;
+        // No commanded propulsion after timeout; passive drag remains active.
+        const double active = (std::abs(command_v) + std::abs(command_w) > 1e-6) ? thrust : 0;
+        link_.AddWorldForce(ecm, pose->Rot().RotateVector(gz::math::Vector3d(active,0,0)), point);
+      }
+    }
+    if (now - last_publish_ >= 0.05 || now < last_publish_) {
+      gz::msgs::Double msg; msg.set_data(fraction); fraction_pub_.Publish(msg);
+      msg.set_data(buoyancy); force_pub_.Publish(msg); last_publish_ = now;
+    }
+  }
+ private:
+  bool InWater(const gz::math::Vector3d &p) const {
+    return p.X() >= xmin_ && p.X() <= xmax_ && p.Y() >= ymin_ && p.Y() <= ymax_;
+  }
+  void OnCommand(const gz::msgs::Twist &msg) {
+    std::lock_guard<std::mutex> guard(mutex_);
+    command_v_ = std::clamp(msg.linear().x(), -0.8, 0.8);
+    command_w_ = std::clamp(msg.angular().z(), -0.7, 0.7); fresh_ = true;
+  }
+  gz::sim::Link link_;
+  gz::transport::Node node_;
+  gz::transport::Node::Publisher fraction_pub_, force_pub_;
+  gz::math::Vector3d size_, center_;
+  std::mutex mutex_;
+  double level_{0.35}, density_{1000}, separation_{0.54};
+  double xmin_{8}, xmax_{18}, ymin_{-4}, ymax_{4};
+  double command_v_{0}, command_w_{0}, command_time_{-1}, previous_time_{0}, last_publish_{-1};
+  bool fresh_{false};
+};
+}
+GZ_ADD_PLUGIN(amphibious::WaterSystem, gz::sim::System,
+              gz::sim::ISystemConfigure, gz::sim::ISystemPreUpdate)

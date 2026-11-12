@@ -1,0 +1,21 @@
+vehicle:
+  hull_length: 1.45
+  hull_width: 0.80
+  hull_height: 0.40
+  hull_center_z: 0.27
+  track_length: 1.60
+  track_width: 0.18
+  track_height: 0.40
+  track_separation: 1.00
+  body_mass: 90.0
+  track_mass: 10.0
+  steering_efficiency: 0.8
+  max_speed: 0.8
+  max_yaw_rate: 0.7
+water:
+  density: 1000.0
+  surface_z: 0.35
+  min_x: 8.0
+  max_x: 18.0
+  min_y: -4.0
+  max_y: 4.0
