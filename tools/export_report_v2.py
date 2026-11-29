@@ -416,6 +416,8 @@ def main():
     pdf = output / (args.stem + '.pdf')
     document = Document()
     configure_document(document)
+    document.core_properties.title = source.read_text().splitlines()[0].lstrip('# ').strip()
+    document.core_properties.subject = 'ROS 编程技术大作业：连续越野渡河、城市侦察与自主巡线返回'
     add_cover(document, args.title, args.subtitle)
     p = document.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
