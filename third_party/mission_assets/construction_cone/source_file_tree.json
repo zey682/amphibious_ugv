@@ -1,0 +1,75 @@
+{
+  "name": "Construction Cone",
+  "owner": "OpenRobotics",
+  "version": 3,
+  "file_tree": [
+    {
+      "name": "materials",
+      "path": "/materials",
+      "children": [
+        {
+          "name": "textures",
+          "path": "/materials/textures",
+          "children": [
+            {
+              "name": "Construction_Cone_Diffuse.png",
+              "path": "/materials/textures/Construction_Cone_Diffuse.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meshes",
+      "path": "/meshes",
+      "children": [
+        {
+          "name": "construction_cone.dae",
+          "path": "/meshes/construction_cone.dae"
+        }
+      ]
+    },
+    {
+      "name": "model-1_3.sdf",
+      "path": "/model-1_3.sdf"
+    },
+    {
+      "name": "model-1_4.sdf",
+      "path": "/model-1_4.sdf"
+    },
+    {
+      "name": "model.config",
+      "path": "/model.config"
+    },
+    {
+      "name": "model.sdf",
+      "path": "/model.sdf"
+    },
+    {
+      "name": "thumbnails",
+      "path": "/thumbnails",
+      "children": [
+        {
+          "name": "1.png",
+          "path": "/thumbnails/1.png"
+        },
+        {
+          "name": "2.png",
+          "path": "/thumbnails/2.png"
+        },
+        {
+          "name": "3.png",
+          "path": "/thumbnails/3.png"
+        },
+        {
+          "name": "4.png",
+          "path": "/thumbnails/4.png"
+        },
+        {
+          "name": "5.png",
+          "path": "/thumbnails/5.png"
+        }
+      ]
+    }
+  ]
+}

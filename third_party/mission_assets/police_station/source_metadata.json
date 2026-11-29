@@ -1,0 +1,21 @@
+{
+  "createdAt": "2018-01-27T00:51:40Z",
+  "updatedAt": "2026-11-29T00:59:37Z",
+  "name": "Police station",
+  "owner": "OpenRobotics",
+  "description": "A police station.",
+  "likes": 1,
+  "downloads": 818,
+  "filesize": 1142160,
+  "upload_date": "2018-01-27T00:51:40Z",
+  "modify_date": "2023-09-27T16:55:15Z",
+  "license_id": 1,
+  "license_name": "Creative Commons Zero v1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_image": "https://i.creativecommons.org/p/88x31.png",
+  "permission": 0,
+  "url_name": "",
+  "thumbnail_url": "/OpenRobotics/models/Police%20station/tip/files/thumbnails/1.png",
+  "version": 3,
+  "private": false
+}

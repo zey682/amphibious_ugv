@@ -1,0 +1,474 @@
+[
+  {
+    "name": "Office Building",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Office%20Building",
+    "owner": "OpenRobotics",
+    "version": 3,
+    "license": "Creative Commons Zero v1.0 Universal",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "directory": "Office_Building",
+    "files": [
+      {
+        "path": "meshes/office_building.dae",
+        "bytes": 504411,
+        "sha256": "552a6ad03daeb4266f8f83aa343acd7a402ab85592ff460c738058acb24de00c"
+      },
+      {
+        "path": "model-1_3.sdf",
+        "bytes": 549,
+        "sha256": "ca00b5b275e5d83b35857e95c8b1472a242448255350b49b325b44526caaa097"
+      },
+      {
+        "path": "model-1_4.sdf",
+        "bytes": 549,
+        "sha256": "da1d3356543a9df8f6a9d62328cdcd93d15f50c7a2a161d7bbfbb4fefad382da"
+      },
+      {
+        "path": "model.config",
+        "bytes": 473,
+        "sha256": "4721fc7ace2e39327317ba5e89f8dddf684bc09a707e4253db2564d8a7cfe4aa"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 788,
+        "sha256": "37df8358fc2c58e4c03bae219793c5d7881a91c91b8cd86ffb70d4e71954792f"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 6343,
+        "sha256": "2911c23b4dd451a2bea48714a43ad64339d51bc59757c03bcee6999ee70d4ce9"
+      },
+      {
+        "path": "thumbnails/2.png",
+        "bytes": 5360,
+        "sha256": "bb49a614ccef0ae74f26f15037d5e32418479b9bed99eb34ce7aec0ca71d57ec"
+      },
+      {
+        "path": "thumbnails/3.png",
+        "bytes": 4614,
+        "sha256": "d6fd0fe054604ee23b147624e391a1ed9dd9950e123d28876c4fe8708929f97b"
+      },
+      {
+        "path": "thumbnails/4.png",
+        "bytes": 4589,
+        "sha256": "2c46dd868044a6b7505c20ab34a8ec8724f9da306380fe51692f4927dbc60cae"
+      },
+      {
+        "path": "thumbnails/5.png",
+        "bytes": 4613,
+        "sha256": "22ee1f2ed0ccaf814787af13dd73b851fb4ebe17657d26133df4a54bd8690cfa"
+      }
+    ]
+  },
+  {
+    "name": "Apartment",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Apartment",
+    "owner": "OpenRobotics",
+    "version": 3,
+    "license": "Creative Commons Zero v1.0 Universal",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "directory": "Apartment",
+    "files": [
+      {
+        "path": "materials/textures/apartment_diffuse.jpg",
+        "bytes": 358878,
+        "sha256": "a013d0272d7437d64a3466ada08a59618aaf875b54fa2b7b10d3be21cf7b3158"
+      },
+      {
+        "path": "materials/textures/apartment_spec.jpg",
+        "bytes": 346828,
+        "sha256": "5dff7b507c86b6155b59e0477e34d2d8c86feb01cc114647c2bfa999d84168e1"
+      },
+      {
+        "path": "meshes/apartment.dae",
+        "bytes": 771013,
+        "sha256": "1bad8646026a29dcef112850278badbf60ade2b2dc479a054d78a72b4715e32b"
+      },
+      {
+        "path": "model.config",
+        "bytes": 283,
+        "sha256": "67278bc623a0e133655acbbb7d8bf47d662d27d57425969cea71b9a9635f5cb5"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 758,
+        "sha256": "73131eb4fb1b34abe495c955ecc3ac393d5f2b97ecd0c7e89b04993f175fd9c4"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 141691,
+        "sha256": "112461c1dffae9e1a42bf9e08b95c7569aefa28064950da7d6db18f03a10a7f5"
+      },
+      {
+        "path": "thumbnails/2.png",
+        "bytes": 159435,
+        "sha256": "50fded938b96a4c69e7c8c8585b1c913454e91b5e2b8da12b08d03757e5d75c9"
+      },
+      {
+        "path": "thumbnails/3.png",
+        "bytes": 100062,
+        "sha256": "2eee41ba9f8c02a62f0b70dca0ea8518c165b2bc0831a636bb620d865441884a"
+      },
+      {
+        "path": "thumbnails/4.png",
+        "bytes": 59079,
+        "sha256": "001cc1feb9c688dd1b74c3d2b680922854741a322929ddb0cea39e8b550978bd"
+      },
+      {
+        "path": "thumbnails/5.png",
+        "bytes": 100125,
+        "sha256": "cfbf41474f38a774bb53d1a360fc4b70bdab72bd941b1dca8286038de799949b"
+      }
+    ]
+  },
+  {
+    "name": "Pine Tree",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine%20Tree",
+    "owner": "OpenRobotics",
+    "version": 6,
+    "license": "Creative Commons Zero v1.0 Universal",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "directory": "Pine_Tree",
+    "files": [
+      {
+        "path": "materials/scripts/caster_fp.glsl",
+        "bytes": 242,
+        "sha256": "86818f35f5b6b7e99fa4dd276c6b1090fae157a7b95d199f877b43a5bb1a394f"
+      },
+      {
+        "path": "materials/scripts/caster_vp.glsl",
+        "bytes": 290,
+        "sha256": "ed8df153446011e1d7f77c7c12f5387de99a6e3216f98661ed96c59a8b8f1d84"
+      },
+      {
+        "path": "materials/scripts/pine_tree.material",
+        "bytes": 1211,
+        "sha256": "b7ccb8199349eb12324eeabed0cf652803c6c2677acb1838095b7a98f3c372ce"
+      },
+      {
+        "path": "materials/textures/bark_diffuse.png",
+        "bytes": 174219,
+        "sha256": "344e17ef587dc7d0e2e36d3094c7aa0d0dbd048b3f5af05e917a84f21d9abd17"
+      },
+      {
+        "path": "materials/textures/branch_2_diffuse.png",
+        "bytes": 354118,
+        "sha256": "aece9329148a3cb072c252029bd00624d7e62541b25c3303c0e0152e6bdd0c99"
+      },
+      {
+        "path": "meshes/pine_tree.dae",
+        "bytes": 90918,
+        "sha256": "59ed97a15067ff158d2e165f651bb71756ebbe8261146672e0cce085eb1e99c4"
+      },
+      {
+        "path": "model.config",
+        "bytes": 290,
+        "sha256": "01d6020e5589492b84a6a36bffacdcfd68f0a18abba9e3057806e818b2966528"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 2813,
+        "sha256": "cfb96d93e07bd856d6068a8768804ee4c6396a2c33fdd12e7a2ba57c909d5169"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 58698,
+        "sha256": "7a79f36b73c666de6d04f9816a39345ee86194b1702ab7c18236030b9c5bf9a9"
+      },
+      {
+        "path": "thumbnails/2.png",
+        "bytes": 56433,
+        "sha256": "cf13fcb97959a5ff3c1da8d60589eef2b61688a54843858dd41e85558bf07f6e"
+      },
+      {
+        "path": "thumbnails/3.png",
+        "bytes": 71899,
+        "sha256": "9f90846a5da2adf430cdc3056f2c4af497f9c7db8b28dfdb0692a0e2a1c89524"
+      },
+      {
+        "path": "thumbnails/4.png",
+        "bytes": 74641,
+        "sha256": "80a9c59f6c9f184a5e16837f0989ec71b738c7b45c22748eaec825d5b3f8a196"
+      },
+      {
+        "path": "thumbnails/5.png",
+        "bytes": 70973,
+        "sha256": "2315d1d2e918644c716635e501ccc64630c846f38f8a38100c27fcdfc0bd598a"
+      }
+    ]
+  },
+  {
+    "name": "Oak tree",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak%20tree",
+    "owner": "OpenRobotics",
+    "version": 7,
+    "license": "Creative Commons Zero v1.0 Universal",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "directory": "Oak_tree",
+    "files": [
+      {
+        "path": "materials/scripts/caster_fp.glsl",
+        "bytes": 242,
+        "sha256": "86818f35f5b6b7e99fa4dd276c6b1090fae157a7b95d199f877b43a5bb1a394f"
+      },
+      {
+        "path": "materials/scripts/caster_vp.glsl",
+        "bytes": 290,
+        "sha256": "ed8df153446011e1d7f77c7c12f5387de99a6e3216f98661ed96c59a8b8f1d84"
+      },
+      {
+        "path": "materials/scripts/oak_tree.material",
+        "bytes": 1206,
+        "sha256": "da1045a12bc2e1f889eb855116c13e514a3b1ec8d780d94bf76ccf1a29defb7a"
+      },
+      {
+        "path": "materials/textures/bark_diffuse.png",
+        "bytes": 174219,
+        "sha256": "35b52144a8c5522df4e97a9a2125231699ad143f6f7273815a47a5064660f794"
+      },
+      {
+        "path": "materials/textures/branch_diffuse.png",
+        "bytes": 20249,
+        "sha256": "f378bfa2f09f309ac79729afc0a4b6b482e5caa47ac6d982cadf1ebea880d872"
+      },
+      {
+        "path": "meshes/oak_tree.dae",
+        "bytes": 123413,
+        "sha256": "b3edcfcf4875d2898103ee841ae6530d251730548c0575de8334d4e96d19bd27"
+      },
+      {
+        "path": "model.config",
+        "bytes": 276,
+        "sha256": "f258f8caff9d910972c484baa4624a966731efd95a06cb66e6ab1cf26134f7c7"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 2796,
+        "sha256": "2112fc9c62e74b88fd9d77ef2954c011aa8336e4c5135517cd4290c796328315"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 71867,
+        "sha256": "8cbdf7be5cd9b6fde416adeb973cc40e187e35006d7a0e8f8dc29d3ced4b114a"
+      },
+      {
+        "path": "thumbnails/2.png",
+        "bytes": 126443,
+        "sha256": "5d1f40c853eac828204dd15a0ca116dacf2ba378a8d0023a3f45644491d14a8c"
+      },
+      {
+        "path": "thumbnails/3.png",
+        "bytes": 58664,
+        "sha256": "b7ca75b138aff35ade3f9b5795e27cc0ac65487cfe4190ce4854fba1938608cc"
+      },
+      {
+        "path": "thumbnails/4.png",
+        "bytes": 52768,
+        "sha256": "fb8cc34da30a4d3e563b1e4b201d28f29c7e41b1365400da8b3442c206450d3a"
+      },
+      {
+        "path": "thumbnails/5.png",
+        "bytes": 53089,
+        "sha256": "ca7199b33afc4b47ebd3a6e23b52d2892d9f817e25655a210c397f83e58e396d"
+      }
+    ]
+  },
+  {
+    "name": "VRC Driving Terrain",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/VRC%20Driving%20Terrain",
+    "owner": "OpenRobotics",
+    "version": 3,
+    "license": "Creative Commons Zero v1.0 Universal",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "directory": "VRC_Driving_Terrain",
+    "files": [
+      {
+        "path": "materials/scripts/grass.material",
+        "bytes": 289,
+        "sha256": "0f479617fc81ca6dbf8b85980d31db6d52da3c202d669c5daf190bd67dd74cd9"
+      },
+      {
+        "path": "materials/textures/grass_dry.png",
+        "bytes": 713752,
+        "sha256": "8b82250dcd13860a468418116f941bccc49b6e5edd05be5fc85258407d3ad983"
+      },
+      {
+        "path": "materials/textures/heightmap.png",
+        "bytes": 5897,
+        "sha256": "bbc5cc3e95b24bc65e9e1985d2dd69faf18bbb0ab6262181eae5e152b3c71ce9"
+      },
+      {
+        "path": "model.config",
+        "bytes": 353,
+        "sha256": "9426605cfae60701a2a5c7b099905b283aa24a06fde43dc0e0a7d0b4343bd891"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 3563,
+        "sha256": "f1d8d79a25980c27e1b1b47bfb545d01f61d2aacf84cdcc231230a0fa8573b02"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 115974,
+        "sha256": "b460db1fd987e4a28cf3df8a30b6b960dca3bdcec50000309ce8929ef4a2fb22"
+      },
+      {
+        "path": "thumbnails/2.png",
+        "bytes": 304886,
+        "sha256": "30b5b2d24b3d9fc8a945594586d2a0e4e5c0903df0ee834d37c41b2b99e9d2d7"
+      },
+      {
+        "path": "thumbnails/3.png",
+        "bytes": 2744,
+        "sha256": "c423f7a4b11bfaf8db92cbe832f7fcfec1c5869edd9d974ea7e445425680c790"
+      },
+      {
+        "path": "thumbnails/4.png",
+        "bytes": 2744,
+        "sha256": "c423f7a4b11bfaf8db92cbe832f7fcfec1c5869edd9d974ea7e445425680c790"
+      },
+      {
+        "path": "thumbnails/5.png",
+        "bytes": 2744,
+        "sha256": "c423f7a4b11bfaf8db92cbe832f7fcfec1c5869edd9d974ea7e445425680c790"
+      }
+    ]
+  },
+  {
+    "name": "Dock",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Dock",
+    "owner": "OpenRobotics",
+    "version": 6,
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "directory": "Dock",
+    "files": [
+      {
+        "path": "materials/textures/ConcreteWall_Albedo.jpg",
+        "bytes": 520526,
+        "sha256": "6d08ea2d4c4fbbb5c1fba2d3b4a00ba2b554f8422fa0a636499ea361103e6d50"
+      },
+      {
+        "path": "materials/textures/ConcreteWall_Normal.jpg",
+        "bytes": 1679834,
+        "sha256": "543eadd3c26f79ff23097ffbe8a3739e6961deb1a78588a6c230742a10538918"
+      },
+      {
+        "path": "materials/textures/ConcreteWall_Roughness.jpg",
+        "bytes": 846977,
+        "sha256": "7c0a010d52e9cd658d0dc4875299ba5659558b8785bb2869b3f5005681f71c16"
+      },
+      {
+        "path": "materials/textures/Concrete_Albedo.jpg",
+        "bytes": 579977,
+        "sha256": "949e591425cdc7cd7789ac1f2a870504f3e4f186aee23a094560902fc51f6420"
+      },
+      {
+        "path": "materials/textures/Concrete_Normal.jpg",
+        "bytes": 984708,
+        "sha256": "d401f0306ce881558b2de0dc94d761f50f8d5c02656b6da8745371c69424cb02"
+      },
+      {
+        "path": "materials/textures/Concrete_Roughness.jpg",
+        "bytes": 1285128,
+        "sha256": "323f18826f4fbf42c234fecbfe9851ae9bcd66bce32e685e108f21e2ad18db2d"
+      },
+      {
+        "path": "materials/textures/Runway_Albedo.jpg",
+        "bytes": 1477607,
+        "sha256": "b6f67a3d8ea23162cb7a16c19a0626dea3d19d62ce4520c12e53d8610efaf5d0"
+      },
+      {
+        "path": "materials/textures/Runway_Normal.jpg",
+        "bytes": 2201555,
+        "sha256": "6aeb5bee7a3e935645edae23486a610f3f97607f260490dfb54f592e33b5c696"
+      },
+      {
+        "path": "materials/textures/Runway_Roughness.jpg",
+        "bytes": 1431285,
+        "sha256": "c7187250befb3e1f1a9b5c42ed2191e0eb1a9fa28c3385f9a667371cad824f51"
+      },
+      {
+        "path": "meshes/dock.dae",
+        "bytes": 78082,
+        "sha256": "05781aa95741abdc87f037ec0920208109241801578029a2c83a59d5c5c645d6"
+      },
+      {
+        "path": "model.config",
+        "bytes": 311,
+        "sha256": "ae485bc6d0977351cb788c429d84714168fac166f670b4a0798f78317137051d"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 5864,
+        "sha256": "5bf68676d41208e74d6620e1d0b4b68fc74fc56d879d9d082026aeedf2fde5be"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 322871,
+        "sha256": "c3f6dbc6def2d4fa71b5c187ded4ca0a70ab4cebd2fc2e1cc7244cb26c253913"
+      }
+    ]
+  },
+  {
+    "name": "Coast Water",
+    "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Coast%20Water",
+    "owner": "OpenRobotics",
+    "version": 3,
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "directory": "Coast_Water",
+    "files": [
+      {
+        "path": "materials/programs/GerstnerWaves_fs.metal",
+        "bytes": 2541,
+        "sha256": "c163ed1c8b628e04dcf49f2ea168819b769824af8c95e51ee4ce5d036dff8f6f"
+      },
+      {
+        "path": "materials/programs/GerstnerWaves_fs_330.glsl",
+        "bytes": 2160,
+        "sha256": "e99714172fe768273512078a7cbab4b1f5439a597105108c1f3a6f8e57ba131a"
+      },
+      {
+        "path": "materials/programs/GerstnerWaves_vs.metal",
+        "bytes": 4824,
+        "sha256": "2f7d864919d28e29da0d9eedcdf7adf3a417bc9eecfde111a9b742cd5075c097"
+      },
+      {
+        "path": "materials/programs/GerstnerWaves_vs_330.glsl",
+        "bytes": 4097,
+        "sha256": "2b9be7918f3793c0453a9627ff8605c7d030c0157dbfde608905f9ccbd36ad7c"
+      },
+      {
+        "path": "materials/textures/skybox_lowres.dds",
+        "bytes": 786560,
+        "sha256": "62cbed0ceaa102620bd0857ec8e17b72ca1c7f364870c407cacdbe99c470fc0c"
+      },
+      {
+        "path": "materials/textures/wave_normals.dds",
+        "bytes": 262271,
+        "sha256": "943b5d189997f460ff8d4a35f5259d36809a5c6669a440d99b4f8b5abe0d8e4b"
+      },
+      {
+        "path": "meshes/waterlow.dae",
+        "bytes": 13323357,
+        "sha256": "91e96edd71fde67753adedf6d103b6c803c74011be6ec3cf41202cf963db99b5"
+      },
+      {
+        "path": "model.config",
+        "bytes": 186,
+        "sha256": "576d467f1d18ba9bef9c018e741ce56f2386f9ba2c5a3a180d49fc209331dd71"
+      },
+      {
+        "path": "model.sdf",
+        "bytes": 6135,
+        "sha256": "a306e63650d1375189f924f8be17d875dbd465b273279078469a6291fd568116"
+      },
+      {
+        "path": "thumbnails/1.png",
+        "bytes": 297172,
+        "sha256": "d8fc5890f032dc0d46970fb2ce2d78352cc497ae998223e5029b0c65b27bcffd"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "createdAt": "2018-01-27T00:50:54Z",
+  "updatedAt": "2026-11-29T07:15:57Z",
+  "name": "Fire hydrant",
+  "owner": "OpenRobotics",
+  "description": "A fire hydrant.",
+  "likes": 0,
+  "downloads": 1627,
+  "filesize": 874132,
+  "upload_date": "2018-01-27T00:50:53Z",
+  "modify_date": "2023-09-27T16:55:52Z",
+  "license_id": 1,
+  "license_name": "Creative Commons Zero v1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_image": "https://i.creativecommons.org/p/88x31.png",
+  "permission": 0,
+  "url_name": "",
+  "thumbnail_url": "/OpenRobotics/models/Fire%20hydrant/tip/files/thumbnails/1.png",
+  "version": 3,
+  "private": false
+}

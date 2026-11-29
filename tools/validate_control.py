@@ -1,11 +1,12 @@
 """Exercise command arbitration and latched stop against the running simulation."""
-import time,json
+import time,json,argparse
 from pathlib import Path
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from std_msgs.msg import String
 from std_srvs.srv import SetBool
+p=argparse.ArgumentParser();p.add_argument('--output',default='/evidence/03_陆上运动/数据/control_validation.json');args=p.parse_args()
 rclpy.init();n=Node('control_validation',parameter_overrides=[rclpy.parameter.Parameter('use_sim_time',value=True)])
 pubs={k:n.create_publisher(Twist,'/cmd_vel/'+k,10) for k in ['manual','navigation','line']};last={'v':None,'source':None};records=[]
 n.create_subscription(Twist,'/cmd_vel',lambda m:last.update(v=m.linear.x,w=m.angular.z),10)
@@ -32,4 +33,4 @@ stop(True);run('latched_stop_rejects_motion',1,{'manual':.4},'emergency_stop',0)
 stop(False);run('release_without_new_command',1,{},'timeout',0)
 run('speed_limit',.8,{'manual':1.5},'manual',.8)
 run('final_timeout',1,{},'timeout',0)
-out=Path('/evidence/03_陆上运动/数据/control_validation.json');out.write_text(json.dumps({'passed':all(r['passed'] for r in records),'tests':records},indent=2));print(out.read_text());n.destroy_node();rclpy.shutdown()
+out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps({'passed':all(r['passed'] for r in records),'tests':records},indent=2));print(out.read_text());n.destroy_node();rclpy.shutdown()

@@ -1,12 +1,21 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="camera_sensor" params="name x y z yaw pitch width height rate depth:=false">
-    <link name="${name}_link"><visual><geometry><box size="0.06 0.08 0.05"/></geometry><material name="rubber"/></visual></link>
+  <xacro:macro name="camera_sensor" params="name x y z yaw pitch width height rate depth:=false scale:=1">
+    <link name="${name}_support">
+      <visual name="post"><origin xyz="0 0 ${(z-0.04*scale-0.418*scale)/2}"/><geometry><cylinder radius="${0.012*scale}" length="${z-0.04*scale-0.418*scale}"/></geometry><material name="mount_metal"><color rgba="0.38 0.42 0.43 1"/></material></visual>
+      <visual name="base_plate"><geometry><box size="${0.075*scale} ${0.075*scale} ${0.012*scale}"/></geometry><material name="mount_metal"/></visual>
+      <visual name="camera_bracket"><origin xyz="0 0 ${z-0.418*scale-0.035*scale}"/><geometry><box size="${0.05*scale} ${0.09*scale} ${0.025*scale}"/></geometry><material name="mount_metal"/></visual>
+    </link>
+    <joint name="${name}_support_joint" type="fixed"><parent link="base_link"/><child link="${name}_support"/><origin xyz="${x} ${y} ${0.418*scale}"/></joint>
+    <link name="${name}_link">
+      <visual name="housing"><geometry><box size="${0.065*scale} ${0.085*scale} ${0.055*scale}"/></geometry><material name="rubber"/></visual>
+      <visual name="lens"><origin xyz="${0.036*scale} 0 0" rpy="0 ${pi/2} 0"/><geometry><cylinder radius="${0.017*scale}" length="${0.012*scale}"/></geometry><material name="camera_glass"><color rgba="0.03 0.16 0.22 1"/></material></visual>
+    </link>
     <joint name="${name}_mount" type="fixed"><parent link="base_link"/><child link="${name}_link"/><origin xyz="${x} ${y} ${z}" rpy="0 ${pitch} ${yaw}"/></joint>
     <link name="${name}_optical"/>
-    <joint name="${name}_optical_joint" type="fixed"><parent link="${name}_link"/><child link="${name}_optical"/><origin rpy="${-pi/2} 0 ${-pi/2}"/></joint>
+    <joint name="${name}_optical_joint" type="fixed"><parent link="${name}_link"/><child link="${name}_optical"/><origin xyz="${.05*scale} 0 0" rpy="${-pi/2} 0 ${-pi/2}"/></joint>
     <gazebo reference="${name}_link">
-      <sensor name="${name}" type="${'rgbd_camera' if depth else 'camera'}"><always_on>true</always_on><update_rate>${rate}</update_rate><topic>/sensors/${name}${'' if depth else '/image'}</topic><gz_frame_id>${name}_optical</gz_frame_id>
+      <sensor name="${name}" type="${'rgbd_camera' if depth else 'camera'}"><pose>${.05*scale} 0 0 0 0 0</pose><always_on>true</always_on><update_rate>${rate}</update_rate><topic>/sensors/${name}${'' if depth else '/image'}</topic><gz_frame_id>${name}_optical</gz_frame_id>
         <camera><horizontal_fov>1.60</horizontal_fov><image><width>${width}</width><height>${height}</height><format>R8G8B8</format></image><clip><near>0.05</near><far>30</far></clip><depth_camera><clip><near>0.08</near><far>12</far></clip></depth_camera></camera>
       </sensor>
     </gazebo>
@@ -16,14 +25,19 @@
     <xacro:property name="height" value="${240 if profile == 'formal' else 120}"/>
     <xacro:property name="rate" value="${5 if profile == 'formal' else 3}"/>
     <xacro:macro name="ring_camera" params="i">
-      <xacro:camera_sensor name="rgb_${i}" x="${0.68*scale*cos(i*pi/4)}" y="${0.43*scale*sin(i*pi/4)}" z="${0.70*scale}" yaw="${i*pi/4}" pitch="${0.45 if i == 0 else 0.1}" width="${width}" height="${height}" rate="${rate}"/>
+      <xacro:camera_sensor name="rgb_${i}" x="${0.62*scale*cos(i*pi/4)}" y="${0.34*scale*sin(i*pi/4)}" z="${0.60*scale}" yaw="${i*pi/4}" pitch="${0.45 if i == 0 else 0.1}" width="${width}" height="${height}" rate="${rate}" scale="${scale}"/>
     </xacro:macro>
     <xacro:ring_camera i="0"/><xacro:ring_camera i="1"/><xacro:ring_camera i="2"/><xacro:ring_camera i="3"/><xacro:ring_camera i="4"/><xacro:ring_camera i="5"/><xacro:ring_camera i="6"/><xacro:ring_camera i="7"/>
-    <xacro:camera_sensor name="depth_front" x="${0.73*scale}" y="0" z="${0.65*scale}" yaw="0" pitch="0.25" width="${width}" height="${height}" rate="${rate}" depth="${True}"/>
-    <xacro:camera_sensor name="depth_rear" x="${-0.73*scale}" y="0" z="${0.65*scale}" yaw="${pi}" pitch="0.25" width="${width}" height="${height}" rate="${rate}" depth="${True}"/>
-    <link name="lidar_link"><visual><geometry><cylinder radius="0.08" length="0.09"/></geometry><material name="rubber"/></visual></link>
-    <joint name="lidar_mount" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0 0 ${0.92*scale}"/></joint>
-    <gazebo reference="lidar_link"><sensor name="lidar_128" type="gpu_lidar"><always_on>true</always_on><update_rate>${rate}</update_rate><topic>/sensors/lidar</topic><gz_frame_id>lidar_link</gz_frame_id><lidar><scan><horizontal><samples>${360 if profile == 'formal' else 180}</samples><resolution>1</resolution><min_angle>${-pi}</min_angle><max_angle>${pi}</max_angle></horizontal><vertical><samples>128</samples><resolution>1</resolution><min_angle>-0.35</min_angle><max_angle>0.35</max_angle></vertical></scan><range><min>0.20</min><max>30</max><resolution>0.01</resolution></range></lidar></sensor></gazebo>
+    <xacro:camera_sensor name="depth_front" x="${0.65*scale}" y="0" z="${0.52*scale}" yaw="0" pitch="0.25" width="${width}" height="${height}" rate="${rate}" scale="${scale}" depth="${True}"/>
+    <xacro:camera_sensor name="depth_rear" x="${-0.65*scale}" y="0" z="${0.52*scale}" yaw="${pi}" pitch="0.25" width="${width}" height="${height}" rate="${rate}" scale="${scale}" depth="${True}"/>
+    <link name="lidar_mast"><visual name="mast"><geometry><cylinder radius="${0.024*scale}" length="${0.47*scale}"/></geometry><material name="mount_metal"/></visual><visual name="foot"><origin xyz="0 0 ${-0.225*scale}"/><geometry><box size="${0.14*scale} ${0.14*scale} ${0.025*scale}"/></geometry><material name="mount_metal"/></visual></link>
+    <joint name="lidar_mast_mount" type="fixed"><parent link="base_link"/><child link="lidar_mast"/><origin xyz="${-0.18*scale} 0 ${0.64*scale}"/></joint>
+    <link name="lidar_link"><visual><geometry><cylinder radius="${0.08*scale}" length="${0.09*scale}"/></geometry><material name="rubber"/></visual></link>
+    <joint name="lidar_mount" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="${-0.18*scale} 0 ${0.92*scale}"/></joint>
+    <gazebo reference="lidar_link"><sensor name="lidar_128" type="gpu_lidar"><always_on>true</always_on><update_rate>${rate}</update_rate><topic>/sensors/lidar</topic><gz_frame_id>lidar_link</gz_frame_id><lidar><visibility_mask>1073741821</visibility_mask><scan><horizontal><samples>${360 if profile == 'formal' else 180}</samples><resolution>1</resolution><min_angle>${-pi}</min_angle><max_angle>${pi}</max_angle></horizontal><vertical><samples>128</samples><resolution>1</resolution><min_angle>-0.35</min_angle><max_angle>0.35</max_angle></vertical></scan><range><min>0.20</min><max>30</max><resolution>0.01</resolution></range></lidar></sensor></gazebo>
+    <link name="gnss_link"><visual name="antenna"><geometry><cylinder radius="${0.045*scale}" length="${0.04*scale}"/></geometry><material name="mount_metal"/></visual><visual name="stand"><origin xyz="0 0 ${-.0525*scale}"/><geometry><cylinder radius="${.012*scale}" length="${.10*scale}"/></geometry><material name="mount_metal"/></visual></link>
+    <joint name="gnss_mount" type="fixed"><parent link="base_link"/><child link="gnss_link"/><origin xyz="${-.4*scale} 0 ${.52*scale}"/></joint>
+    <gazebo reference="gnss_link"><sensor name="gnss" type="navsat"><always_on>true</always_on><update_rate>10</update_rate><topic>/sensors/gnss</topic><gz_frame_id>gnss_link</gz_frame_id><navsat><position_sensing><horizontal><noise type="gaussian"><mean>0</mean><stddev>0.00000045</stddev></noise></horizontal><vertical><noise type="gaussian"><mean>0</mean><stddev>.02</stddev></noise></vertical></position_sensing></navsat></sensor></gazebo>
     <link name="imu_link"/><joint name="imu_mount" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 ${0.3*scale}"/></joint>
     <gazebo reference="imu_link"><sensor name="imu" type="imu"><always_on>true</always_on><update_rate>50</update_rate><topic>/sensors/imu</topic><gz_frame_id>imu_link</gz_frame_id></sensor></gazebo>
   </xacro:macro>

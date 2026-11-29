@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
-evidence_dir="${project_dir%/*}/大作业资料/实施记录_履带版"
+evidence_dir="${project_dir%/*}/大作业资料/实时记录"
 mkdir -p "$evidence_dir"
 if docker container inspect amphibious-jazzy >/dev/null 2>&1; then
   docker start amphibious-jazzy >/dev/null

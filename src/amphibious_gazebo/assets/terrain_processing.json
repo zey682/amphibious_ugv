@@ -1,0 +1,15 @@
+{
+  "source": "Fuel OpenRobotics/VRC Driving Terrain v3 heightmap.png",
+  "source_sha256": "bbc5cc3e95b24bc65e9e1985d2dd69faf18bbb0ab6262181eae5e152b3c71ce9",
+  "generated": "vrc_compact_terrain.stl",
+  "grid": [
+    97,
+    65
+  ],
+  "size_xy_m": [
+    24,
+    14
+  ],
+  "maximum_height_m": 1.325102880658436,
+  "transform": "normalize to 0..1; scale height 1.4m; tapered boundaries; central corridor attenuated to 12 percent; triangulate"
+}

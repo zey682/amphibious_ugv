@@ -1,0 +1,71 @@
+{
+  "name": "Salon",
+  "owner": "OpenRobotics",
+  "version": 3,
+  "file_tree": [
+    {
+      "name": "materials",
+      "path": "/materials",
+      "children": [
+        {
+          "name": "textures",
+          "path": "/materials/textures",
+          "children": [
+            {
+              "name": "salon_diffuse.jpg",
+              "path": "/materials/textures/salon_diffuse.jpg"
+            },
+            {
+              "name": "salon_spec.jpg",
+              "path": "/materials/textures/salon_spec.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meshes",
+      "path": "/meshes",
+      "children": [
+        {
+          "name": "salon.dae",
+          "path": "/meshes/salon.dae"
+        }
+      ]
+    },
+    {
+      "name": "model.config",
+      "path": "/model.config"
+    },
+    {
+      "name": "model.sdf",
+      "path": "/model.sdf"
+    },
+    {
+      "name": "thumbnails",
+      "path": "/thumbnails",
+      "children": [
+        {
+          "name": "1.png",
+          "path": "/thumbnails/1.png"
+        },
+        {
+          "name": "2.png",
+          "path": "/thumbnails/2.png"
+        },
+        {
+          "name": "3.png",
+          "path": "/thumbnails/3.png"
+        },
+        {
+          "name": "4.png",
+          "path": "/thumbnails/4.png"
+        },
+        {
+          "name": "5.png",
+          "path": "/thumbnails/5.png"
+        }
+      ]
+    }
+  ]
+}

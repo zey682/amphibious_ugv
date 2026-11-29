@@ -1,8 +1,9 @@
 """Validate independent scale cases from the expanded description."""
-import subprocess,xml.etree.ElementTree as ET,json
+import subprocess,xml.etree.ElementTree as ET,json,argparse
 from pathlib import Path
 import numpy as np
-out=Path('/evidence/02_Xacro建模/数据');out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser();p.add_argument('--output',default='/evidence/02_Xacro建模/数据');args=p.parse_args()
+out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 cases=[]
 for scale in [.75,1,1.25]:
  text=subprocess.check_output(['xacro','/work/src/amphibious_description/urdf/amphibious.urdf.xacro',f'scale:={scale}','sensors:=true','sensor_profile:=formal'],text=True)
@@ -15,7 +16,7 @@ for scale in [.75,1,1.25]:
   assert np.linalg.eigvalsh(mat).min()>0
   inertias.append({'link':link.get('name'),'principal_kg_m2':list(np.linalg.eigvalsh(mat))})
  hull=root.find("link[@name='base_link']/collision/geometry/box").get('size')
- assert len(root.findall('gazebo/sensor'))==12
+ assert len(root.findall('gazebo/sensor'))==13
  assert abs(mass-110*scale**3)<1e-8
- cases.append({'scale':scale,'mass_kg':mass,'hull_size_m':hull,'inertias':inertias,'sensors':12})
+ cases.append({'scale':scale,'mass_kg':mass,'hull_size_m':hull,'inertias':inertias,'sensors':13})
 (out/'scale_validation.json').write_text(json.dumps({'passed':True,'cases':cases},indent=2));print(json.dumps(cases,indent=2))

@@ -8,15 +8,10 @@
   ros_type_name: geometry_msgs/msg/Twist
   gz_type_name: gz.msgs.Twist
   direction: ROS_TO_GZ
-- ros_topic_name: /odom
+- ros_topic_name: /track/odom_raw
   gz_topic_name: /amphibious/track_odom
   ros_type_name: nav_msgs/msg/Odometry
   gz_type_name: gz.msgs.Odometry
-  direction: GZ_TO_ROS
-- ros_topic_name: /tf
-  gz_topic_name: /amphibious/track_tf
-  ros_type_name: tf2_msgs/msg/TFMessage
-  gz_type_name: gz.msgs.Pose_V
   direction: GZ_TO_ROS
 - ros_topic_name: /ground_truth/odom
   gz_topic_name: /amphibious/ground_truth
@@ -160,3 +155,53 @@
   ros_type_name: ros_gz_interfaces/msg/Contacts
   gz_type_name: gz.msgs.Contacts
   direction: GZ_TO_ROS
+- ros_topic_name: /video/third_person
+  gz_topic_name: /video/third_person
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: /gnss/fix
+  gz_topic_name: /sensors/gnss
+  ros_type_name: sensor_msgs/msg/NavSatFix
+  gz_type_name: gz.msgs.NavSat
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_0/state
+  gz_topic_name: /floating_log_0/hydrostatics
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_1/state
+  gz_topic_name: /floating_log_1/hydrostatics
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_2/state
+  gz_topic_name: /floating_log_2/hydrostatics
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_0/contacts
+  gz_topic_name: /mission/obstacles/floating_log_0/contacts
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_1/contacts
+  gz_topic_name: /mission/obstacles/floating_log_1/contacts
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/floating_log_2/contacts
+  gz_topic_name: /mission/obstacles/floating_log_2/contacts
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
+- ros_topic_name: /obstacles/urban_cone/contacts
+  gz_topic_name: /mission/obstacles/urban_cone/contacts
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
+- ros_topic_name: /actuators/thruster_forces
+  gz_topic_name: /amphibious/thruster_forces
+  ros_type_name: geometry_msgs/msg/Vector3
+  gz_type_name: gz.msgs.Vector3d
+  direction: ROS_TO_GZ

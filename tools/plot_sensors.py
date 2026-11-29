@@ -1,11 +1,11 @@
 from pathlib import Path
-import json
+import json,argparse
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from PIL import Image
-root=Path('/evidence/05_场景与传感器/数据/正式配置01');fig,axs=plt.subplots(2,4,figsize=(12,5),constrained_layout=True)
+p=argparse.ArgumentParser();p.add_argument('input',nargs='?',default='/evidence/05_场景与传感器/数据/正式配置01');a=p.parse_args();root=Path(a.input);fig,axs=plt.subplots(2,4,figsize=(12,5),constrained_layout=True)
 for i,ax in enumerate(axs.flat):ax.imshow(Image.open(root/f'rgb_{i}_image.png'));ax.set_title(f'RGB {i}: yaw {i*45} deg');ax.axis('off')
 fig.savefig(root/'rgb_coverage.png',dpi=180);plt.close(fig)
 fig,axs=plt.subplots(1,2,figsize=(10,4),constrained_layout=True)

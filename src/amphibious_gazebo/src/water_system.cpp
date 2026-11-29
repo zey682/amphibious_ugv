@@ -1,10 +1,11 @@
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <mutex>
 #include <sstream>
 #include <gz/math/Vector3.hh>
 #include <gz/msgs/double.pb.h>
-#include <gz/msgs/twist.pb.h>
+#include <gz/msgs/vector3d.pb.h>
 #include <gz/plugin/Register.hh>
 #include <gz/sim/Link.hh>
 #include <gz/sim/Model.hh>
@@ -35,7 +36,7 @@ class WaterSystem : public gz::sim::System,
     limits >> xmin_ >> xmax_ >> ymin_ >> ymax_;
     if (!limits || size_.Min() <= 0 || density_ <= 0 || xmin_ >= xmax_ || ymin_ >= ymax_)
       throw std::runtime_error("WaterSystem: invalid water geometry");
-    node_.Subscribe("/amphibious/cmd_vel", &WaterSystem::OnCommand, this);
+    node_.Subscribe("/amphibious/thruster_forces", &WaterSystem::OnThrust, this);
     fraction_pub_ = node_.Advertise<gz::msgs::Double>("/amphibious/submerged_fraction");
     force_pub_ = node_.Advertise<gz::msgs::Double>("/amphibious/buoyancy_n");
   }
@@ -44,13 +45,14 @@ class WaterSystem : public gz::sim::System,
                  gz::sim::EntityComponentManager &ecm) override {
     if (info.paused) return;
     const double now = std::chrono::duration<double>(info.simTime).count();
-    double command_v, command_w;
+    double command_left, command_right;
     {
       std::lock_guard<std::mutex> guard(mutex_);
-      if (now < previous_time_) { command_v_ = command_w_ = 0; fresh_ = false; }
+      if (now < previous_time_) { left_ = right_ = 0; fresh_ = false; enabled_ = false; }
       if (fresh_) { command_time_ = now; fresh_ = false; }
-      command_v = now - command_time_ <= 0.5 ? command_v_ : 0;
-      command_w = now - command_time_ <= 0.5 ? command_w_ : 0;
+      const bool active = enabled_ && now - command_time_ <= 0.5;
+      command_left = active ? left_ : 0;
+      command_right = active ? right_ : 0;
     }
     previous_time_ = now;
     const auto pose = link_.WorldPose(ecm);
@@ -96,11 +98,10 @@ class WaterSystem : public gz::sim::System,
         const gz::math::Vector3d point(-size_.X()/2, side*separation_/2, thruster_height_);
         const auto world = pose->Pos() + pose->Rot().RotateVector(point);
         const double immersed = InWater(world) ? std::clamp((level_ - world.Z()) / immersion_depth_, 0.0, 1.0) : 0;
-        const double thrust = std::clamp(90 * (command_v - body_v.X())
-          - side * 75 * (command_w - body_w.Z()), -100.0, 100.0) * immersed;
-        // No commanded propulsion after timeout; passive drag remains active.
-        const double active = (std::abs(command_v) + std::abs(command_w) > 1e-6) ? thrust : 0;
-        link_.AddWorldForce(ecm, pose->Rot().RotateVector(gz::math::Vector3d(active,0,0)), point);
+        // ROS generates force from measured GNSS/IMU odometry. This physics
+        // system only applies the requested force at each propeller position.
+        const double thrust = (side > 0 ? command_left : command_right) * immersed;
+        link_.AddWorldForce(ecm, pose->Rot().RotateVector(gz::math::Vector3d(thrust,0,0)), point);
       }
     }
     if (now - last_publish_ >= 0.05 || now < last_publish_) {
@@ -112,10 +113,13 @@ class WaterSystem : public gz::sim::System,
   bool InWater(const gz::math::Vector3d &p) const {
     return p.X() >= xmin_ && p.X() <= xmax_ && p.Y() >= ymin_ && p.Y() <= ymax_;
   }
-  void OnCommand(const gz::msgs::Twist &msg) {
+  void OnThrust(const gz::msgs::Vector3d &msg) {
     std::lock_guard<std::mutex> guard(mutex_);
-    command_v_ = std::clamp(msg.linear().x(), -0.8, 0.8);
-    command_w_ = std::clamp(msg.angular().z(), -0.7, 0.7); fresh_ = true;
+    if (!std::isfinite(msg.x()) || !std::isfinite(msg.y()) || !std::isfinite(msg.z())) return;
+    left_ = std::clamp(msg.x(), -100.0, 100.0);
+    right_ = std::clamp(msg.y(), -100.0, 100.0);
+    enabled_ = msg.z() > 0.5;
+    fresh_ = true;
   }
   gz::sim::Link link_;
   gz::transport::Node node_;
@@ -125,8 +129,8 @@ class WaterSystem : public gz::sim::System,
   double thruster_height_{0.13}, immersion_depth_{0.08};
   double level_{0.35}, density_{1000}, separation_{0.54};
   double xmin_{8}, xmax_{18}, ymin_{-4}, ymax_{4};
-  double command_v_{0}, command_w_{0}, command_time_{-1}, previous_time_{0}, last_publish_{-1};
-  bool fresh_{false};
+  double left_{0}, right_{0}, command_time_{-1}, previous_time_{0}, last_publish_{-1};
+  bool fresh_{false}, enabled_{false};
 };
 }
 GZ_ADD_PLUGIN(amphibious::WaterSystem, gz::sim::System,

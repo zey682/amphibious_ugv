@@ -1,0 +1,93 @@
+{
+  "name": "House 1",
+  "owner": "OpenRobotics",
+  "version": 3,
+  "file_tree": [
+    {
+      "name": "materials",
+      "path": "/materials",
+      "children": [
+        {
+          "name": "scripts",
+          "path": "/materials/scripts",
+          "children": [
+            {
+              "name": "house_1.material",
+              "path": "/materials/scripts/house_1.material"
+            }
+          ]
+        },
+        {
+          "name": "textures",
+          "path": "/materials/textures",
+          "children": [
+            {
+              "name": "House_1_Diffuse.png",
+              "path": "/materials/textures/House_1_Diffuse.png"
+            },
+            {
+              "name": "House_1_Normal.png",
+              "path": "/materials/textures/House_1_Normal.png"
+            },
+            {
+              "name": "House_1_Spec.png",
+              "path": "/materials/textures/House_1_Spec.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meshes",
+      "path": "/meshes",
+      "children": [
+        {
+          "name": "house_1.dae",
+          "path": "/meshes/house_1.dae"
+        }
+      ]
+    },
+    {
+      "name": "model-1_3.sdf",
+      "path": "/model-1_3.sdf"
+    },
+    {
+      "name": "model-1_4.sdf",
+      "path": "/model-1_4.sdf"
+    },
+    {
+      "name": "model.config",
+      "path": "/model.config"
+    },
+    {
+      "name": "model.sdf",
+      "path": "/model.sdf"
+    },
+    {
+      "name": "thumbnails",
+      "path": "/thumbnails",
+      "children": [
+        {
+          "name": "1.png",
+          "path": "/thumbnails/1.png"
+        },
+        {
+          "name": "2.png",
+          "path": "/thumbnails/2.png"
+        },
+        {
+          "name": "3.png",
+          "path": "/thumbnails/3.png"
+        },
+        {
+          "name": "4.png",
+          "path": "/thumbnails/4.png"
+        },
+        {
+          "name": "5.png",
+          "path": "/thumbnails/5.png"
+        }
+      ]
+    }
+  ]
+}

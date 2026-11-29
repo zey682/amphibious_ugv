@@ -1,0 +1,198 @@
+solid flotation_hull
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex -0.62 -0.4 0.15
+vertex -0.5084 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex -0.5084 -0.32 -0.15
+vertex -0.5945 -0.272 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.62 -0.4 0.15
+vertex 0.5 -0.4 0.15
+vertex 0.41 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.62 -0.4 0.15
+vertex 0.41 -0.32 -0.15
+vertex -0.5084 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.5 -0.4 0.15
+vertex 0.725 -0.22 0.15
+vertex 0.5945 -0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.5 -0.4 0.15
+vertex 0.5945 -0.176 -0.15
+vertex 0.41 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.725 -0.22 0.15
+vertex 0.725 0.22 0.15
+vertex 0.5945 0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.725 -0.22 0.15
+vertex 0.5945 0.176 -0.15
+vertex 0.5945 -0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.725 0.22 0.15
+vertex 0.5 0.4 0.15
+vertex 0.41 0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.725 0.22 0.15
+vertex 0.41 0.32 -0.15
+vertex 0.5945 0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.5 0.4 0.15
+vertex -0.62 0.4 0.15
+vertex -0.5084 0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 0.5 0.4 0.15
+vertex -0.5084 0.32 -0.15
+vertex 0.41 0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.62 0.4 0.15
+vertex -0.725 0.34 0.15
+vertex -0.5945 0.272 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.62 0.4 0.15
+vertex -0.5945 0.272 -0.15
+vertex -0.5084 0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 0.34 0.15
+vertex -0.725 -0.34 0.15
+vertex -0.5945 -0.272 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 0.34 0.15
+vertex -0.5945 -0.272 -0.15
+vertex -0.5945 0.272 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex -0.62 -0.4 0.15
+vertex 0.5 -0.4 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex 0.41 -0.32 -0.15
+vertex -0.5084 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex 0.5 -0.4 0.15
+vertex 0.725 -0.22 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex 0.5945 -0.176 -0.15
+vertex 0.41 -0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex 0.725 -0.22 0.15
+vertex 0.725 0.22 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex 0.5945 0.176 -0.15
+vertex 0.5945 -0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex 0.725 0.22 0.15
+vertex 0.5 0.4 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex 0.41 0.32 -0.15
+vertex 0.5945 0.176 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex 0.5 0.4 0.15
+vertex -0.62 0.4 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex -0.5084 0.32 -0.15
+vertex 0.41 0.32 -0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.725 -0.34 0.15
+vertex -0.62 0.4 0.15
+vertex -0.725 0.34 0.15
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -0.5945 -0.272 -0.15
+vertex -0.5945 0.272 -0.15
+vertex -0.5084 0.32 -0.15
+endloop
+endfacet
+endsolid flotation_hull

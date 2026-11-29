@@ -7,3 +7,6 @@ __pycache__/
 build_clean/
 install_clean/
 log_clean/
+build_final/
+install_final/
+log_final/

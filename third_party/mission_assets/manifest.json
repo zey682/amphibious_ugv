@@ -1,0 +1,1640 @@
+{
+  "assets": [
+    {
+      "directory": "grocery_store",
+      "metadata": {
+        "createdAt": "2018-01-27T00:30:07Z",
+        "updatedAt": "2026-11-29T00:59:34Z",
+        "name": "Grocery store",
+        "owner": "OpenRobotics",
+        "description": "A grocery store.",
+        "likes": 1,
+        "downloads": 1091,
+        "filesize": 918714,
+        "upload_date": "2018-01-27T00:30:06Z",
+        "modify_date": "2023-09-27T17:19:40Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Grocery%20store/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 281,
+          "sha256": "6e50c78589ef20095e3096aa153994ba14240ac0b9c8f6093fdfb462ce73cbc5"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 681,
+          "sha256": "6f75b383a6bf73a781ff458a6ea1ff13c0c7792197fec5ed76cc951c866d607a"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1471,
+          "sha256": "f6a573aa616a14275be9b92bcc9080447e5c703446c2c6719f2d019b96b3c6a3"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 823,
+          "sha256": "b05ca542ce9c659938c0d35e7086ceba1be758fb6fa325c15317eb449be5794c"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 29045,
+          "sha256": "067dbffc1b70049d051235a37136ceb1c71209f912fb3822f19e43140afc4fca"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 58556,
+          "sha256": "20019fd31bd1d9160e027cf5784bd1e475cf00254eb6654e0bb070e3c1ad7c9b"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 43856,
+          "sha256": "056304c039a07c1c9216a443da5b0f133cdc253dd464869c476c574b017806f3"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 23706,
+          "sha256": "e547c7540e1be7ff71032f68fc29fed6baf7178eceefa399a0449a9a9c622c51"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 79515,
+          "sha256": "f59b5a8b595f0534789e291ee9043104201d90fcbe582671cad4cd4645cc84b3"
+        },
+        {
+          "path": "materials/textures/grocery_store_diffuse.jpg",
+          "bytes": 304273,
+          "sha256": "4728671ed3d22dd1285696d7cc38368f4fea540b6bdec8ace269c67e65e2ff93"
+        },
+        {
+          "path": "materials/textures/grocery_store_spec.jpg",
+          "bytes": 339251,
+          "sha256": "5281ad2a05b39ad8ce1d021245368eec0acc48efc7364e035f1caee4bfb599dd"
+        },
+        {
+          "path": "meshes/grocery_store.dae",
+          "bytes": 290379,
+          "sha256": "7c31851bc242d21322667d55f2c059efeda614513e037ec3399ce55dc5d7379a"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "fire_hydrant",
+      "metadata": {
+        "createdAt": "2018-01-27T00:50:54Z",
+        "updatedAt": "2026-11-29T07:15:57Z",
+        "name": "Fire hydrant",
+        "owner": "OpenRobotics",
+        "description": "A fire hydrant.",
+        "likes": 0,
+        "downloads": 1627,
+        "filesize": 874132,
+        "upload_date": "2018-01-27T00:50:53Z",
+        "modify_date": "2023-09-27T16:55:52Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Fire%20hydrant/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 418,
+          "sha256": "44d474a31261ddc27c8d25ad6fc4aba4ae1225a1195cbf42810ffae889f43a20"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 678,
+          "sha256": "12b9f0ddfdca53551a5db5101888b2caff2784557e5351338a22fae506aeff44"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1539,
+          "sha256": "9599774590e0e9d6dbc92de192f947a4a8ebd88280da35b275e6241ac8827137"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 534,
+          "sha256": "4a690cfac7ee5b9f3eb1f6b3730a0918bbd0978f405a1ea466691904c6fd7cf3"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 777,
+          "sha256": "0099f42ebb5c4f1acd6cc4032826bc2bd75ad9d6d02f8d34afc6b8053db09def"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 59069,
+          "sha256": "faefd3509bb173426b1f03d9712d3ce827c4553d476fe086ffd2c6ed143415b7"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 48028,
+          "sha256": "fcf8376fd5cd2c064473fff378a8ad42eb17725f641997442abc60f62db23dbe"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 59347,
+          "sha256": "4df870a8c3fbefad912c35e5facb69abdf3b5c19d8d6367e5e3dab7e64f38710"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 59299,
+          "sha256": "6134d8ac6993c61d70012513e90ccd8006ac05e09d3251cb520fd9e3b282f519"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 33974,
+          "sha256": "27600162a213be3e1bb4d722081701c13f970c2b1d56d7656e1f9553df78991e"
+        },
+        {
+          "path": "materials/textures/fire_hydrant_spec.png",
+          "bytes": 161780,
+          "sha256": "cc1dc313cb9e9b905edd83d317f290335060fe0d98cc9cbabf56363597373395"
+        },
+        {
+          "path": "materials/textures/fire_hydrant_diffuse.png",
+          "bytes": 445620,
+          "sha256": "b089dc88690961c9aaaca7637517333635ee3d83def47b752902c8a9a5b4b2e5"
+        },
+        {
+          "path": "meshes/fire_hydrant.dae",
+          "bytes": 68317,
+          "sha256": "62619b63da14653e245f7bba88c7417774518962f4ebc57def210ed8e57a937c"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "lamp_post",
+      "metadata": {
+        "createdAt": "2018-01-27T00:50:23Z",
+        "updatedAt": "2026-11-29T09:27:13Z",
+        "name": "Lamp Post",
+        "owner": "OpenRobotics",
+        "description": "A lamp post",
+        "likes": 0,
+        "downloads": 48519,
+        "filesize": 2467975,
+        "upload_date": "2018-01-27T00:50:22Z",
+        "modify_date": "2023-09-27T16:56:56Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Lamp%20Post/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 451,
+          "sha256": "8514c8a60b826f547a007bd190aa090cd2681878eec9c8b52b15764782188994"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 670,
+          "sha256": "381f1d0643b1e40e7c484e1f455bd09f363439af9c739925a1ded3719997c4af"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1737,
+          "sha256": "07f68ddcdd39019c9f0c55987f338643afadd00fe3b0f3879526e578ad9768e9"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 519,
+          "sha256": "dd397180b01da3c1353a2e2562d8e96163ae780cc012ba6417132aa38fc7877a"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 586,
+          "sha256": "bdc4bcba8f38b8a7ef35f824efaf58d09ba09ade43728edb13015f385f3953cc"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 519,
+          "sha256": "41d624ba35038f8c5ce3473bf085bdc39ce6cc03d3e542f1f575eeacb7c76f22"
+        },
+        {
+          "path": "materials/textures/Lamp_Post_Emissive.png",
+          "bytes": 200509,
+          "sha256": "a16b96ec2129267d87669c4fdee3bb38ae39ed26ffab386d04ab6c7c6ac04b45"
+        },
+        {
+          "path": "materials/textures/Lamp_Post_Diffuse.png",
+          "bytes": 1460191,
+          "sha256": "59723830dcec2074011e902bf492d2c0d79f90d5d6689856a1a3728909630b23"
+        },
+        {
+          "path": "materials/textures/Lamp_Post_Spec.png",
+          "bytes": 770468,
+          "sha256": "5940f7d55ef77dc60f39563e35a24d8fbab0f94beb897b1072fc125cf915ff61"
+        },
+        {
+          "path": "meshes/lamp_post.dae",
+          "bytes": 49029,
+          "sha256": "d02cb26b0e547089d6594a064b18e2b91c32cb069663e75c7e08dfd63ef7d88b"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "law_office",
+      "metadata": {
+        "createdAt": "2018-01-27T00:22:35Z",
+        "updatedAt": "2026-11-29T10:24:36Z",
+        "name": "Law office",
+        "owner": "OpenRobotics",
+        "description": "A downtown law office.",
+        "likes": 1,
+        "downloads": 874,
+        "filesize": 1633378,
+        "upload_date": "2018-01-27T00:22:35Z",
+        "modify_date": "2023-09-27T17:26:39Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Law%20office/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 284,
+          "sha256": "78e9c7cf792ebc1385ad71e5e14f9e217841e4e33c9ffbd0e84e612991c20514"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 681,
+          "sha256": "313a543eda0a30a10faa0ce93e335fcd40533d200efa79b829c8f700140cf2c3"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1450,
+          "sha256": "c8e7cb0bc742b14ec307b09f721d5f6063d3d437993b09764434678d070c4f03"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 761,
+          "sha256": "3e9630eb64949b2c126ff5548d1fb3e5d51dd70238e986292e008a2145747f69"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 127279,
+          "sha256": "9d26a2007783f72ffa2a131098cb350d5aa95e1e16ff06e70d5b4ac0405c8c27"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 117378,
+          "sha256": "43bb50ad737bdcaf1d3e947398e253dc1c600fd8c049486b7d87522d5e21a5c9"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 151363,
+          "sha256": "c8d273db3f6f1018e0bc7aa2455ee582601a8436c7416d2241557f724f303397"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 127410,
+          "sha256": "92516715e570242d02525402889c5d360af5fe6a8cc4881ddf1fd93892fc1529"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 85992,
+          "sha256": "8aea070060035fa0d050021212b0b6a1bc8875ccd5f3b238a025d7806001af8f"
+        },
+        {
+          "path": "materials/textures/law_office_spec.jpg",
+          "bytes": 401851,
+          "sha256": "06dded901a615e858e59bf1d799331775b1c61e609443945a8261c1a620e19b8"
+        },
+        {
+          "path": "materials/textures/law_office_diffuse.jpg",
+          "bytes": 596528,
+          "sha256": "e7a04c916f9c9441e590fd1150910c3898ea99d925a8981d8da88b00cde0dad9"
+        },
+        {
+          "path": "meshes/law_office.dae",
+          "bytes": 226044,
+          "sha256": "25cc977490c3cb454bb27445b3ed2ec1519b2463508d73bad138940200882560"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "house_1",
+      "metadata": {
+        "createdAt": "2018-01-27T00:44:52Z",
+        "updatedAt": "2026-11-29T00:59:46Z",
+        "name": "House 1",
+        "owner": "OpenRobotics",
+        "description": "A model of a residential house.",
+        "likes": 2,
+        "downloads": 3038,
+        "filesize": 2215743,
+        "upload_date": "2018-01-27T00:44:51Z",
+        "modify_date": "2023-09-27T17:01:58Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/House%201/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 467,
+          "sha256": "b9c11a6d2b712336ecac8d1b5e4400740610691ac8dc415c454c3143680bc4d0"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 685,
+          "sha256": "639e687d0e6f692844219487490d908f0f81941bfdecd387ec913474c1c92cf4"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1971,
+          "sha256": "74dabe94fd7ea2a7261c215bf05efa7a2abe08d9928ea6c44c06415cfbda6735"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 870,
+          "sha256": "23f85cc72e290e891839fc9487ce88ae126a6f4e7efbede2aaeee5961a0e1cdb"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 1003,
+          "sha256": "0755bd4843cb23cfced8be04f61d815aa07c99c3028bff9d817c0d5b23c5a28a"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 869,
+          "sha256": "99974f9b492d633d3d33eed36fe7007ad5a33830e0d3fdf5f1db7a73fa4836fb"
+        },
+        {
+          "path": "materials/textures/House_1_Normal.png",
+          "bytes": 703212,
+          "sha256": "12dc7a0d7baa237f904900ea9f13ca41e67ac0d91fbdf0c0de6d849d6520f94f"
+        },
+        {
+          "path": "materials/textures/House_1_Spec.png",
+          "bytes": 589963,
+          "sha256": "21a0809c7dbe6d40e702f3680449f9ce93bdc0b77c230d0609658719ecf57015"
+        },
+        {
+          "path": "materials/textures/House_1_Diffuse.png",
+          "bytes": 540174,
+          "sha256": "5f4369cc3e8a0b5642be1b9bebb650cdae6fd73d1c10049d5597c67081b24f39"
+        },
+        {
+          "path": "materials/scripts/house_1.material",
+          "bytes": 595,
+          "sha256": "601c05b0c82cf6d13ba1e61e4fcadfb49327b941dd58da9e3ba8ecd946f61f17"
+        },
+        {
+          "path": "meshes/house_1.dae",
+          "bytes": 308600,
+          "sha256": "0e4d77fe3369dea0d06957cf2571aa8d4509256510dc285b6423230cf94753ee"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "postbox",
+      "metadata": {
+        "createdAt": "2018-01-27T00:25:29Z",
+        "updatedAt": "2026-11-29T02:30:12Z",
+        "name": "Postbox",
+        "owner": "OpenRobotics",
+        "description": "A USPS box.",
+        "likes": 0,
+        "downloads": 1240,
+        "filesize": 436154,
+        "upload_date": "2018-01-27T00:25:28Z",
+        "modify_date": "2023-09-27T17:24:02Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Postbox/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 270,
+          "sha256": "b92fe4988b447c527eaf0a07ac32a1d265ea4d7ee58681f890c13e49d7d676b8"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 662,
+          "sha256": "92eeb9c5ba1cfd5c6d486b31d2a0ff7461291d8ba2b5c22fb59ebc9a302529a6"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1429,
+          "sha256": "346fb6b9712e06cf66a8f30c9372308c8a36b360a047575fde1c8a619247e31a"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 748,
+          "sha256": "0c4ac84ab939877a7300a1b81d58b0fdb55c102700fb9b8ce725ee9256d04dd7"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 69846,
+          "sha256": "981d303db73266ff55f804ef8e111ff46cbfa4cd624877c7e3c2237e43ec1b15"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 65193,
+          "sha256": "f970c88ebf591a61ed070a92dfd40c2705e408e291c0b3663361f1270cc39d35"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 52018,
+          "sha256": "89dfed4eb28288ac55ed2ef7895ce6fec84e82b01f6974158cbf562e030ef1d4"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 70059,
+          "sha256": "e121892119debbad0ec0e270febd53164ccab1ec50c1cea1b63c33f99900c785"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 37594,
+          "sha256": "a1fd0ea0aa5d13aead471afaa0e85cead82901294f497c90c6c075280f98efdd"
+        },
+        {
+          "path": "materials/textures/postbox_spec.jpg",
+          "bytes": 57864,
+          "sha256": "60d212dbf9820f7a4614b5bff708c607a0e3e72037e48a72c295ce9295b7b3ce"
+        },
+        {
+          "path": "materials/textures/postbox_diffuse.jpg",
+          "bytes": 75465,
+          "sha256": "b3e4bff3fadfd9ebc62c3e9a0e22023663f04a440650dca5ee108bf7cbb9405a"
+        },
+        {
+          "path": "meshes/postbox.dae",
+          "bytes": 86761,
+          "sha256": "e69f1a0039cff18bf41e6e9ce2e99a4c46e55439e00a8b551bc700053fe235d4"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "construction_cone",
+      "metadata": {
+        "createdAt": "2018-01-27T00:22:54Z",
+        "updatedAt": "2026-11-29T10:02:37Z",
+        "name": "Construction Cone",
+        "owner": "OpenRobotics",
+        "description": "An orange construction cone",
+        "likes": 3,
+        "downloads": 86836,
+        "filesize": 622427,
+        "upload_date": "2018-01-27T00:22:53Z",
+        "modify_date": "2023-09-27T17:26:25Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Construction%20Cone/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 475,
+          "sha256": "fd84139563ed43a946bc5af44e2bd115f7bb389feea43e394841c73dc39b36c7"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 701,
+          "sha256": "e03b4e8e4e156bd150baf87757b141775ebef2745059d6465c2a2dd03db9bfb6"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1497,
+          "sha256": "9b9f4447b64a2bf57d528774ef18fde4f874c7e92e48487199351b8c2f39ad0c"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 605,
+          "sha256": "f00e897fd53ef6e0dbafccf768b4bc85ed39c1c6328cd1fc2d57afcd790fcec1"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 868,
+          "sha256": "ad1cbaaa1024010f5c7386ad07a5a660e3404e51da84769ace9ed9dbb838f0eb"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 631,
+          "sha256": "1c44732d8770693bf75064721b21c452772212aecf0770cd3cd6b00d0c37a072"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 33878,
+          "sha256": "7931e836df5f8b256b76b3f0b4777de617c67dcd9f05189051003fc6a02445e6"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 28271,
+          "sha256": "6e1a436ff74d3dde4dc4db7537099af9bd17aa157b2b97e58bf77b2f5a0a5e40"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 34095,
+          "sha256": "6456d54dc342e7fa914188d7e8f15ae5cbadaec85fef5d8928358fcf2013e7a1"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 33882,
+          "sha256": "122a1ad8f6d684a378862b80d2af972db834c16ddfb908227a6a929e74625a86"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 28769,
+          "sha256": "66575884a28ecde01dce04f8934e4a347bb9734ca81fed904d93545c0e939e79"
+        },
+        {
+          "path": "materials/textures/Construction_Cone_Diffuse.png",
+          "bytes": 468036,
+          "sha256": "21d556892a0002a68f944c14b6c789c24967a5e987efaf872e21e3edbeb5e8d9"
+        },
+        {
+          "path": "meshes/construction_cone.dae",
+          "bytes": 32360,
+          "sha256": "faebf94980808e3d36ce5bb4a7bd0f39b7f634d1c63fb16ec6c11c37fb65e6ca"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "truss_bridge",
+      "metadata": {
+        "createdAt": "2018-01-27T00:34:55Z",
+        "updatedAt": "2026-11-28T19:20:49Z",
+        "name": "Truss bridge",
+        "owner": "OpenRobotics",
+        "description": "A truss bridge.",
+        "likes": 1,
+        "downloads": 404,
+        "filesize": 934277,
+        "upload_date": "2018-01-27T00:34:54Z",
+        "modify_date": "2023-09-27T17:15:27Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Truss%20bridge/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 279,
+          "sha256": "751824d5b7a7b3f3dd24fc4756204debe96a03102a639de18e522d5e7ecf10ab"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 677,
+          "sha256": "3b4a240a8ba8861b048a4c1ea91edcad3e050ee1e9a0008e7646719ef873a692"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1464,
+          "sha256": "13d33cc84dd05feda90d7dc03d4d4eecea7388a4ad320b3681bba81266bc2941"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 777,
+          "sha256": "b416a26a2599e2c99e3e67e8a9c019d80f8d00f7d26fbfc2157717b14676dac9"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 58824,
+          "sha256": "19b352b7c0569ce743093fb72da0d24daa2c08631fd3668707cab3a7b3e40417"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 74378,
+          "sha256": "54aa4760dc678e8e27ad9125c81038259c65cf8b730d4b9d8aa48c4e1d544ccf"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 34190,
+          "sha256": "174a9cfcc45a2ffc0bf29d593d8c3f1b4359c5fc76ae4b107dfca9fe41ffbd2a"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 58784,
+          "sha256": "837ef403a702068ada23fc3fa4a20636ebf26518ce56fc78dd376cebbf3360fb"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 76720,
+          "sha256": "a0d89a2c8ad4a2b14c64912a8b25bbfed91accd1f2753ce849a7a8d809279148"
+        },
+        {
+          "path": "materials/textures/truss_bridge_spec.jpg",
+          "bytes": 273152,
+          "sha256": "b564246f397984bb2eee4dc196057578ca11ff2e3fbc0540f1f981dd20dea36a"
+        },
+        {
+          "path": "materials/textures/truss_bridge_diffuse.jpg",
+          "bytes": 289038,
+          "sha256": "61a7e304929e04cb1660a5db22a1bd9c5bbd94e2c1a4d6f09e8530097a03a41e"
+        },
+        {
+          "path": "meshes/truss_bridge.dae",
+          "bytes": 481413,
+          "sha256": "788f8a27d38e770c8fd57fe2fa1279932c34adcc797169b6d6cfc5001c1c2b7a"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "house_2",
+      "metadata": {
+        "createdAt": "2018-01-27T00:26:55Z",
+        "updatedAt": "2026-11-29T00:59:48Z",
+        "name": "House 2",
+        "owner": "OpenRobotics",
+        "description": "A model of a residential house.",
+        "likes": 3,
+        "downloads": 2135,
+        "filesize": 1437468,
+        "upload_date": "2018-01-27T00:26:54Z",
+        "modify_date": "2023-09-27T17:22:52Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/House%202/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 578,
+          "sha256": "6242467ba4e9d1960754dc9b177051e504a65326223c65438a66cac6d051be1d"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 685,
+          "sha256": "a72b016c8454f887f61d0799883f41f6db3c4c1d927b0ce444bb8d62fb3096a5"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1703,
+          "sha256": "e30c3da5bfd02e2b0636b19efb08e04cffe167bb916fb9f4fa26551900a0785a"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 963,
+          "sha256": "76c06c77a72c09b4c992014842e7d81ecdabb0a87961a3e01938c64a87e9db27"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 1615,
+          "sha256": "6a3cbe0253424a8185bd8c652c32b3d5a2b88b2ecdca8dc2a3367632d3bde116"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 743,
+          "sha256": "62b110ef444ff7f9829ef9c4b91c7b4e7245821fcac56c0a1bd6fc6195b91c3a"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 57480,
+          "sha256": "3ffa40d55000fbaa9740c1a5c27037cab9189736d858da254ec68970c4c8ebc0"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 132444,
+          "sha256": "b01512595ba810d02c6c9f3718d195cacdb3e6cd64b13d6b320ef785fe94fc9e"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 101638,
+          "sha256": "5b7fd1bfcaaab540165dc7da39c740c4d1f3654576904f2e6e2f748a5cef2b81"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 52629,
+          "sha256": "c5be387bcaf5db77fd24edbd90098077ee01e46cc63a7fa00ef8f2f4b6c76110"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 146922,
+          "sha256": "9b08e2c0c457766a96358c87ae530de6ac6834dc326850d05ef2bb1562fbd8ee"
+        },
+        {
+          "path": "materials/textures/House_2_Diffuse.png",
+          "bytes": 912042,
+          "sha256": "bc6b3931f200c23a6bbe8ca95bd2f78f2ec3af352e26cd88ddac89a92747ead3"
+        },
+        {
+          "path": "materials/scripts/house_2.material",
+          "bytes": 163,
+          "sha256": "2cddf1f6e4913ce89a448727275e07665c2aebb12c02fb539d6c1989526a148f"
+        },
+        {
+          "path": "meshes/house_2.dae",
+          "bytes": 196804,
+          "sha256": "99a279004e1bc14b5323e98503cb2b788f8390465596fe7e17700e0631395fcf"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "fast_food",
+      "metadata": {
+        "createdAt": "2018-01-27T00:47:29Z",
+        "updatedAt": "2026-11-29T00:59:44Z",
+        "name": "Fast Food",
+        "owner": "OpenRobotics",
+        "description": "A model of a fast food restaurant.",
+        "likes": 1,
+        "downloads": 546,
+        "filesize": 3584094,
+        "upload_date": "2018-01-27T00:47:28Z",
+        "modify_date": "2023-09-27T16:59:33Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Fast%20Food/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 472,
+          "sha256": "ef9b4afeb3f6496952e22a3bea2a19279975558d3299ec84739a7b160d873fd8"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 691,
+          "sha256": "bc518f7075caab2865142df27742dfdefaa1a053ae057fde8e91fb20f1238d38"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1987,
+          "sha256": "f81ea91121427c5d7edfd0cbe8f3ffeec3f5717960aed5559cff7d02ae53e1c4"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 926,
+          "sha256": "4219618e9c9604e714b5cf585ba1961d920a7f2511e70a4ae42a3c49821c8986"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 993,
+          "sha256": "85ecc75970133b3548ee26a8270257eb5192ceadb1ac6e42e7e103699c2fa318"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 789,
+          "sha256": "e4ab2c1f75e475af301679bfccd01c06c0634db11be3bb78ac90e04d9a51b61e"
+        },
+        {
+          "path": "materials/textures/FastFood_Spec.png",
+          "bytes": 703723,
+          "sha256": "916d13587a9ae1a6abf87a2b1d6589251a6513e0c9ea7e1848459cdf668a729b"
+        },
+        {
+          "path": "materials/textures/FastFood_Diffuse.png",
+          "bytes": 1234040,
+          "sha256": "a3d7466ff487aa3b7f296b5639ca873e5fd359ba49c440146c0072427c3aaf49"
+        },
+        {
+          "path": "materials/textures/FastFood_Normal.png",
+          "bytes": 1370563,
+          "sha256": "102c69cfffcd043b07a19f9749942bf646690ffeebfd8097057a9dab1f1e3918"
+        },
+        {
+          "path": "materials/scripts/fast_food.material",
+          "bytes": 493,
+          "sha256": "159cc0df8456dece3b36645c5926f6674def3ea2e52c06edefc9fff70148f599"
+        },
+        {
+          "path": "meshes/fast_food.dae",
+          "bytes": 156081,
+          "sha256": "cc4d93dc8c6909c1cb158c9e1150eabf1d579e1854aa58308f8fcbee7684465e"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "stop_sign",
+      "metadata": {
+        "createdAt": "2018-01-27T00:39:37Z",
+        "updatedAt": "2026-11-29T07:50:16Z",
+        "name": "Stop Sign",
+        "owner": "OpenRobotics",
+        "description": "A stop sign.",
+        "likes": 0,
+        "downloads": 2555,
+        "filesize": 695629,
+        "upload_date": "2018-01-27T00:39:37Z",
+        "modify_date": "2023-09-27T17:09:49Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Stop%20Sign/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 450,
+          "sha256": "88831364d7c769dc15f82a8918f657fa0de78d42e70eab6858d0d3b7a330d12e"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 669,
+          "sha256": "1f394c9885fe599b0eb4c42131ebdd969dfcd530837d00e494953a149541af46"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1847,
+          "sha256": "bccd21e1f4d1e65ff62dce6692d50fb97d2b2dbb9f36ff25ca1308e62020bf7a"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 732,
+          "sha256": "096956a1dc0e5884b386c6a37c9f168017fca9e1f7de21b2d54a5b04decc2cb4"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 1179,
+          "sha256": "53e8d9feb81a70e82344f6dcfdd9b963529d3653dc265ca49100cac1d7b24271"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 732,
+          "sha256": "39a24f9b8cb3c7856c4d26b345f6389c233a5a3e5180fe778e2fdeae16d62528"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 7989,
+          "sha256": "93288dbefb76977308ba118445e6b9f3ad395c115e04433dca236d3b892ad4a8"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 17607,
+          "sha256": "7661cc7cd4a1e9d18d9f6797c567dc4fddba3dd1cbd976fca8ad05bf78f1088a"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 23442,
+          "sha256": "2c13d9c5d2329ffe85ebbe456c65c76023632c653ac88aae35c42988962f534e"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 7791,
+          "sha256": "f579baf6f05c54d276ea7ce5ef315ae0ae309fe54bff559c6b4002a2bb1e7517"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 3103,
+          "sha256": "258494ac8df55aca0dbb18fe99c31b51cf256a455a308a43accf5b796d1e4c1d"
+        },
+        {
+          "path": "materials/textures/StopSign_Diffuse.png",
+          "bytes": 290259,
+          "sha256": "fe8be5337cf7ee4b0d5e507386b76874d67a48669f3928ec6ad117459fd6380a"
+        },
+        {
+          "path": "materials/textures/StopSign_Spec.png",
+          "bytes": 354166,
+          "sha256": "938d8bb69e908e1a05359efd29e81f6f76ac6abb503e27fa537a5f7faca88f34"
+        },
+        {
+          "path": "materials/scripts/stopsign.material",
+          "bytes": 329,
+          "sha256": "26c9fbb1b9c4586fcb7df460eb3e74e29946fa8362e2583e7db325b511e39668"
+        },
+        {
+          "path": "meshes/stop_sign.dae",
+          "bytes": 8331,
+          "sha256": "24386c1af2cb818c12a98943b830c38d2e4dab495a23f4445449baf421d3ade4"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "hatchback",
+      "metadata": {
+        "createdAt": "2018-01-27T00:29:26Z",
+        "updatedAt": "2026-11-29T10:16:06Z",
+        "name": "Hatchback",
+        "owner": "OpenRobotics",
+        "description": "A hatchback",
+        "likes": 2,
+        "downloads": 23771,
+        "filesize": 1011216,
+        "upload_date": "2018-01-27T00:29:25Z",
+        "modify_date": "2023-09-27T17:20:39Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Hatchback/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false,
+        "tags": [
+          "vehicle",
+          "car"
+        ]
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 272,
+          "sha256": "4942fc4d90ea8abb076915b591813c5ee1789a790045c6625e278a3eddb2a546"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 710,
+          "sha256": "25ec2d96e271fb77c374777bf88136de24b5c46b5b7e950f834c711a1c64abec"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1511,
+          "sha256": "97ca13866f998cac2585397d9bebbe91782b47529df8286e2d34313999437cdc"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 984,
+          "sha256": "26ab7d6bf9579ba157f0c9f73340920acc93cd928e3843ffbe74f6285d2bf5bf"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 24942,
+          "sha256": "90bfd09143bde6cf52178c91c6741164763c76780a9c6d1bd4c4c069dacdbf34"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 48939,
+          "sha256": "e69ddbede94f3a8e0a23efa9bcd2fe32548efa2ca7f730e300b80f017392d6f8"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 49961,
+          "sha256": "bbae0e524cd97939d609d54e0e4828c399dd732a694af7d975ed34f55ba7ae54"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 25959,
+          "sha256": "ef303fdc77505ac4fd116eea001bdad7711ec27637039eba62bd4fbc8c7d6844"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 39227,
+          "sha256": "9939e833cac9f877eee2b3050487e2349fd1ed6795242b710b1fb0ba925a9d55"
+        },
+        {
+          "path": "materials/textures/hatchback.png",
+          "bytes": 493453,
+          "sha256": "c38fb8c07a745471e07895a3ef95d098f3049865b0cc22d0e07ad0318d0c14c9"
+        },
+        {
+          "path": "materials/textures/wheels3.png",
+          "bytes": 363636,
+          "sha256": "048b7037fdf2803842680fb51ba0261c59919e30c43b93a0ff12d2bf26525317"
+        },
+        {
+          "path": "meshes/hatchback.obj",
+          "bytes": 68816,
+          "sha256": "75d609dee9b8c2467ddac0cc1fc0b23c750b250f50cc75d6480a21302358d4d8"
+        },
+        {
+          "path": "meshes/hatchback.mtl",
+          "bytes": 675,
+          "sha256": "249104df3778229da4413e713dd77a9c2385eb71ac090280ec34a28278c4d1e3"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "police_station",
+      "metadata": {
+        "createdAt": "2018-01-27T00:51:40Z",
+        "updatedAt": "2026-11-29T00:59:37Z",
+        "name": "Police station",
+        "owner": "OpenRobotics",
+        "description": "A police station.",
+        "likes": 1,
+        "downloads": 818,
+        "filesize": 1142160,
+        "upload_date": "2018-01-27T00:51:40Z",
+        "modify_date": "2023-09-27T16:55:15Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Police%20station/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 283,
+          "sha256": "7bc206490e4e21df5af77d4bd93f749e2476511cb16c0b9a6ea28cd43ce1d611"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 684,
+          "sha256": "5a0e2dca15b49a665e1ccad5579df601e4a0a00fbccf5d1c79aa59e6a7dc0629"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1478,
+          "sha256": "f1fc62cc0ad90d4271152944d88b638784bec730b51ba1d01b299c778897d7f8"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 1083,
+          "sha256": "9a5df844b358ace39a0418b535a9620f1d39fb1c070f1899d2a36853cf874993"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 82970,
+          "sha256": "c3ac269799200c4fef48e7159e9c296d15255c11fcd8115789f03ace604267a0"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 101277,
+          "sha256": "f8062e8f25998431ddfa98c372d0cc406996df00784f49a64c1be7590c9016bb"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 81928,
+          "sha256": "6cee79df363f64b4fe78f8653182055e9bf7263ad4727e6578f5aa48b16fd674"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 82966,
+          "sha256": "6468730ed4afc8d20e2daf377d0be18f3cc924d6c5fe9053fb4c556488c3cf32"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 114835,
+          "sha256": "b759e3e61cc20b08e7c39f13c32897ff78793e47e40c4c211a1ea6277fca3d3a"
+        },
+        {
+          "path": "materials/textures/police_station_diffuse.jpg",
+          "bytes": 340307,
+          "sha256": "2b1e81365bb2980c140fd0f317e533def15836ac39ca6aa784311773a9ab9b26"
+        },
+        {
+          "path": "materials/textures/police_station_spec.jpg",
+          "bytes": 297538,
+          "sha256": "537583df480fd3656ab6765c4db137b71e2c947d3e9f387814fa5dbd8c4ce634"
+        },
+        {
+          "path": "meshes/police_station.dae",
+          "bytes": 291984,
+          "sha256": "34fc8a92eb066d2da69b8c16cfb21add2532b017ab6c382be08cd52713af10e9"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "post_office",
+      "metadata": {
+        "createdAt": "2018-01-27T00:35:19Z",
+        "updatedAt": "2026-11-29T00:59:35Z",
+        "name": "Post office",
+        "owner": "OpenRobotics",
+        "description": "A post office.",
+        "likes": 1,
+        "downloads": 917,
+        "filesize": 536325,
+        "upload_date": "2018-01-27T00:35:19Z",
+        "modify_date": "2023-09-27T17:15:09Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Post%20office/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 277,
+          "sha256": "a18e36b7ea0da0c0f3b7624f694617c3df039b87336a0e0ea7cfb531ffe28675"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 674,
+          "sha256": "2d22281432dd7fc1af0424caf54985ea23ed30ae5292d9e1620c81f392747c5c"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1457,
+          "sha256": "7fe1deb8854516fda159a329456a1f0123942691413135f6a6effb68225f331a"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 772,
+          "sha256": "0661263b4bb198e543e66a40ab82408803f7ca0ae6fe6f78aeece682f908360e"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 23983,
+          "sha256": "f2cb9ce5999d6e64d6bb82c63ada42a8d68927093891e3c3567d304c2d090ccb"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 67564,
+          "sha256": "2439106827cab093a3927cc70296b980da1164ec7d1766bd4deb14c6b312b9b5"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 39640,
+          "sha256": "c7aa6d270e37e0e0b991ab4a8288101f55738bec77cf996026b121e4cbff2bec"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 23628,
+          "sha256": "9c51433033d7c008dc64d466883fc8d1cf061c2ad94b053d361121395246bace"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 106238,
+          "sha256": "78773b98b18a267884e0b2847da4c73d983c621df264b52e5f91216afcbd9ba7"
+        },
+        {
+          "path": "materials/textures/post_office_diffuse.jpg",
+          "bytes": 168365,
+          "sha256": "2e8a87803ebeaa080b1e5b5362f5da2e6b097b3c481a723800fa5cea1b87fff3"
+        },
+        {
+          "path": "materials/textures/post_office_spec.jpg",
+          "bytes": 111214,
+          "sha256": "07f22aa838e1564abec9d2553953027b8de4b8221ba1ccc130cee7bd2f41b778"
+        },
+        {
+          "path": "meshes/post_office.dae",
+          "bytes": 108354,
+          "sha256": "0d9e431cbf0d55abcf1614fd826f1f3ab5aeed18ec5e4421347466b9bfafa5f2"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "house_3",
+      "metadata": {
+        "createdAt": "2018-01-27T00:52:21Z",
+        "updatedAt": "2026-11-29T00:59:50Z",
+        "name": "House 3",
+        "owner": "OpenRobotics",
+        "description": "A model of a residential house.",
+        "likes": 2,
+        "downloads": 1614,
+        "filesize": 1092756,
+        "upload_date": "2018-01-27T00:52:20Z",
+        "modify_date": "2023-09-27T16:54:34Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/House%203/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 578,
+          "sha256": "d3a4f4ca2be8cde24a4b35bf4fc6c33bb9fbca53e4b27a5e12b3759a6afe1007"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 685,
+          "sha256": "31e0fffc4300551a3fe80c755acb24748220065c74d14e68053d10b683312313"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1703,
+          "sha256": "94395fa9fc5bc484207d965af1abfa22758cc506bde9f8f2986a1565cde8e906"
+        },
+        {
+          "path": "model-1_4.sdf",
+          "bytes": 964,
+          "sha256": "306759ba295b27bad624975a62ff9f43aa0f0e0d47bd6e1b6ae920e44288f879"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 1615,
+          "sha256": "571345b35ab4911936b4a48c2205bcdc863217fbc4b9fde976b0fba7641dc3dc"
+        },
+        {
+          "path": "model-1_3.sdf",
+          "bytes": 743,
+          "sha256": "3572a238846786302e82a3b4e6bbba29544125dda47008b79db1791392510664"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 22227,
+          "sha256": "15a45e3a2162da2e63e64e956820af7158d74c3bfccff60068411c476017dc8f"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 114587,
+          "sha256": "832b05cd11ccab067ddde71470e9c9fc73df2765377f92120a244c7171cbe484"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 101385,
+          "sha256": "26d3a7738f4447a18728e6c730d090f58683cc04134a4d5660271ce62f23cb95"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 24863,
+          "sha256": "f5800d9b6f7c991ca8d770cf9b3ffef5029395cd108103f30aff600ddfcbefd4"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 70840,
+          "sha256": "0812d513f1eb2db48d5d8d7814562ce8a28ebebfc99709fbb2caf67023573636"
+        },
+        {
+          "path": "materials/textures/House_3_Diffuse.png",
+          "bytes": 707766,
+          "sha256": "af602fa919b22b617b8dafd0d68f9dcfd4f181403d09fe434c4e9294462518aa"
+        },
+        {
+          "path": "materials/scripts/house_3.material",
+          "bytes": 163,
+          "sha256": "b132aec7359c58b590ad37cb83d0d3e4dea7b208d82c1a9d91178ad84d3abebe"
+        },
+        {
+          "path": "meshes/house_3.dae",
+          "bytes": 325729,
+          "sha256": "712e1a3f2947a3fd354fe15f8ca36b2a1315ae76737387dbe815cd6112f56a2d"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "pickup",
+      "metadata": {
+        "createdAt": "2018-01-27T00:47:03Z",
+        "updatedAt": "2026-11-29T10:16:08Z",
+        "name": "Pickup",
+        "owner": "OpenRobotics",
+        "description": "A pickup truck.",
+        "likes": 2,
+        "downloads": 8262,
+        "filesize": 435284,
+        "upload_date": "2018-01-27T00:47:02Z",
+        "modify_date": "2023-09-27T16:59:56Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Pickup/tip/files/thumbnails/1.png",
+        "version": 4,
+        "private": false,
+        "tags": [
+          "vehicle",
+          "car"
+        ]
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 273,
+          "sha256": "d3499b0adb4dce33998532a7a41225cfb9f50e56b8e3b453a9354d8c6aa2b022"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 706,
+          "sha256": "c96b4c2d2d45ee1182a863873419018a3db3898cb53159798a29690883b7f10b"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1491,
+          "sha256": "5f9da9783452d0266a9aefdef7a57ac54aece2637adf941f4d2058db6362f77d"
+        },
+        {
+          "path": "metadata.pbtxt",
+          "bytes": 242,
+          "sha256": "a745f33e5e78005f71af3918638c4693fbff482a200a81af9cd5212f44086248"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 719,
+          "sha256": "2a6ca7a9290608b55ba3da45ec2c8fe1ca41910910d3fd7413e5ed9c59eb20df"
+        },
+        {
+          "path": "thumbnails/3.png",
+          "bytes": 27958,
+          "sha256": "d1ea6dd4f549f2a69cad786c1e99e9081831bd182aaec66b1c2498ddac81e7b5"
+        },
+        {
+          "path": "thumbnails/1.png",
+          "bytes": 47075,
+          "sha256": "8447430c0fda7ca0d73b48e1a0d268bc864eb11780dc233a9cd533ac3fa5ae63"
+        },
+        {
+          "path": "thumbnails/4.png",
+          "bytes": 40815,
+          "sha256": "e1fe5ed8eb4cb946aed59a822d975038ea130b7fc9e10043d79d7e4202aede84"
+        },
+        {
+          "path": "thumbnails/5.png",
+          "bytes": 22263,
+          "sha256": "445f74ff9d4747be11a8590a91f0451843b76d05f3ca55f0b604db881a854be7"
+        },
+        {
+          "path": "thumbnails/2.png",
+          "bytes": 45295,
+          "sha256": "e3adb4360d0ccb74bb070cd491ad2f1da2dc5d2efaae8057f2e71ffd985a729d"
+        },
+        {
+          "path": "materials/textures/pickup_diffuse.jpg",
+          "bytes": 177725,
+          "sha256": "828211a3dde36ad50abdcd18ae677c718bc50ddb7ae33cfc9563ebf573d1e2e5"
+        },
+        {
+          "path": "materials/textures/wheels2.jpg",
+          "bytes": 65694,
+          "sha256": "d8c626c5f1463a68c34d6f46e4f98e1c5d010282530697f1358725c27fb36f15"
+        },
+        {
+          "path": "meshes/pickup.dae",
+          "bytes": 115202,
+          "sha256": "4458a556de5997174a747962a88116649cc628b5973d42ff23f00ed6c781d796"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "salon",
+      "metadata": {
+        "createdAt": "2018-01-27T00:24:00Z",
+        "updatedAt": "2026-11-29T00:59:40Z",
+        "name": "Salon",
+        "owner": "OpenRobotics",
+        "description": "A downtown salon parlor.",
+        "likes": 1,
+        "downloads": 576,
+        "filesize": 1345612,
+        "upload_date": "2018-01-27T00:24:00Z",
+        "modify_date": "2023-09-27T17:25:23Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Salon/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 281,
+          "sha256": "dbfa6fb0c1fab57ea35429adf17eca580c10fd5fa1247b3bf58abcf5537f270d"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 671,
+          "sha256": "e96f6dd61acc627688d2d50a4291b2c3a5aed797e21303e86396c0edd09e18c2"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1415,
+          "sha256": "c06d0c0b1514135d3c257bc68b28e78d22b252de7a974dfae576960e230910cf"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 592,
+          "sha256": "90ae5b8e8cd157f57c4ec08b08c44cd6aa256b20206630c233aa452b0e476c65"
+        },
+        {
+          "path": "materials/textures/salon_diffuse.jpg",
+          "bytes": 466866,
+          "sha256": "4cd2cc8146d5bbc1da80531f05572bcdf2616516862921b181b9c71bd7aae29e"
+        },
+        {
+          "path": "materials/textures/salon_spec.jpg",
+          "bytes": 381504,
+          "sha256": "9b86df564a3040dd24d8835deabb05db2db74de712abaed26357ba304acbc30c"
+        },
+        {
+          "path": "meshes/salon.dae",
+          "bytes": 136012,
+          "sha256": "b886346587da96322d5b162d964b1f801b3ebff36289869ccc427e66963723c6"
+        }
+      ],
+      "missing_required_files": []
+    },
+    {
+      "directory": "thrift_shop",
+      "metadata": {
+        "createdAt": "2018-01-27T00:46:18Z",
+        "updatedAt": "2026-11-29T00:59:42Z",
+        "name": "Thrift shop",
+        "owner": "OpenRobotics",
+        "description": "A downtown thrift shop.",
+        "likes": 1,
+        "downloads": 512,
+        "filesize": 1650819,
+        "upload_date": "2018-01-27T00:46:18Z",
+        "modify_date": "2023-09-27T17:00:36Z",
+        "license_id": 1,
+        "license_name": "Creative Commons Zero v1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_image": "https://i.creativecommons.org/p/88x31.png",
+        "permission": 0,
+        "url_name": "",
+        "thumbnail_url": "/OpenRobotics/models/Thrift%20shop/tip/files/thumbnails/1.png",
+        "version": 3,
+        "private": false
+      },
+      "files": [
+        {
+          "path": "model.config",
+          "bytes": 286,
+          "sha256": "151bcfa8c20b9fb1538535401dbfca31c27d7e48e89c3ed3d8a2f0d92dee26b9"
+        },
+        {
+          "path": "source_metadata.json",
+          "bytes": 684,
+          "sha256": "5b275c2159aa12550281cb8201d84e5d9eb87c881188bbd565336e8c4c5eea67"
+        },
+        {
+          "path": "source_file_tree.json",
+          "bytes": 1457,
+          "sha256": "c9d19a0cc79a5d47944dcbf4f64206dcaeb59e7f8065ea004549a89b9fb674a1"
+        },
+        {
+          "path": "model.sdf",
+          "bytes": 611,
+          "sha256": "126c40248acbb08b3d7c09d1c90690beb3641ca2855414db006886dc2b1e3559"
+        },
+        {
+          "path": "materials/textures/thrift_shop_diffuse.jpg",
+          "bytes": 637172,
+          "sha256": "a29200bfb99a9fac06488ba5a829ccd077d9aa506ecbbc7054fb004b13bba02a"
+        },
+        {
+          "path": "materials/textures/thrift_shop_spec.jpg",
+          "bytes": 455887,
+          "sha256": "87143543b2aa2980f5c6d42365652d52781432aa1243c4aa97c77cec47391443"
+        },
+        {
+          "path": "meshes/thrift_shop.dae",
+          "bytes": 136025,
+          "sha256": "bcd99d95420a89efd7461e7f9b2ad43a4ad8eb4eca63a34871db26935e782021"
+        }
+      ],
+      "missing_required_files": []
+    }
+  ],
+  "source_city_layout": {
+    "url": "https://github.com/osrf/citysim",
+    "commit": "3928b08e2598f5ead2e9b24640fe1bde262a136d",
+    "license": "Apache-2.0",
+    "license_file": "third_party/citysim/LICENSE"
+  },
+  "materials": {
+    "provider": "Poly Haven",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "directory": "polyhaven",
+    "assets": [
+      "brown_mud_02",
+      "forrest_ground_01",
+      "kloofendal_48d_partly_cloudy_puresky"
+    ],
+    "files": [
+      {
+        "path": "forrest_ground_01_download.json",
+        "sha256": "0a2d3ed02858f2180dbb9e8b11d532bc7748940b1625dc4406c4a2f2b8e25705"
+      },
+      {
+        "path": "kloofendal_48d_partly_cloudy_puresky_files.json",
+        "sha256": "fdfe4582a32d7c4d5f8803192405d23cc77d5a17f6196ed1af744fe1a444c4ee"
+      },
+      {
+        "path": "forrest_ground_01_nor_gl.jpg",
+        "sha256": "32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4"
+      },
+      {
+        "path": "kloofendal_48d_partly_cloudy_puresky_download.json",
+        "sha256": "0efa3d13b4c0d13d3764563886b46d482d2bff17afddee12130fa455c84ff4bb"
+      },
+      {
+        "path": "brown_mud_02_files.json",
+        "sha256": "64d24fe173a042ac077e3464ddad80654fdba991e091868526b75c43ed45175c"
+      },
+      {
+        "path": "forrest_ground_01_files.json",
+        "sha256": "507e3c07d7817c0be87adb4e4f0e991c4235c5d4b31e546ac44eeb2898ee932c"
+      },
+      {
+        "path": "forrest_ground_01_info.json",
+        "sha256": "1248df62997b1af602e048014f35ad32721c899f13cf01640db7a9ff9f10b74f"
+      },
+      {
+        "path": "brown_mud_02_download.json",
+        "sha256": "b0879902bfc9f8a19f04943a3423ab27a5dde3fa5c9d23c1d99a891d9aa8c0ac"
+      },
+      {
+        "path": "forrest_ground_01_Diffuse.jpg",
+        "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800"
+      },
+      {
+        "path": "kloofendal_48d_partly_cloudy_puresky.hdr",
+        "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+      },
+      {
+        "path": "kloofendal_48d_partly_cloudy_puresky_info.json",
+        "sha256": "d15f7a70d51352686334c7f1313ab6336cc92c591f0bf74f28e2d0db1590d17e"
+      },
+      {
+        "path": "brown_mud_02_info.json",
+        "sha256": "15b5ed1558a2b7084157c422903805e7abe1e4eea01aae314e0a0e384452a29b"
+      },
+      {
+        "path": "brown_mud_02_Diffuse.jpg",
+        "sha256": "058b6f12493305ec6b47cb5ea77f013c9e7e58216b34af3700a3d3d7d821732d"
+      },
+      {
+        "path": "brown_mud_02_nor_gl.jpg",
+        "sha256": "9ca6f68d25599c98ba5e594df221f5653d93faceda1ba26a0babb1143e8c615f"
+      }
+    ],
+    "sky_use": "Evaluated source only; environment cubemap is not enabled in final water material"
+  },
+  "note": "Each Fuel model is pinned to the version and license in its unmodified server metadata. Original files preserved. Derived local texture paths are written under amphibious_gazebo/assets/mission."
+}

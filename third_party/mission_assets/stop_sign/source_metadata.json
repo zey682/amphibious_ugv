@@ -1,0 +1,21 @@
+{
+  "createdAt": "2018-01-27T00:39:37Z",
+  "updatedAt": "2026-11-29T07:50:16Z",
+  "name": "Stop Sign",
+  "owner": "OpenRobotics",
+  "description": "A stop sign.",
+  "likes": 0,
+  "downloads": 2555,
+  "filesize": 695629,
+  "upload_date": "2018-01-27T00:39:37Z",
+  "modify_date": "2023-09-27T17:09:49Z",
+  "license_id": 1,
+  "license_name": "Creative Commons Zero v1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_image": "https://i.creativecommons.org/p/88x31.png",
+  "permission": 0,
+  "url_name": "",
+  "thumbnail_url": "/OpenRobotics/models/Stop%20Sign/tip/files/thumbnails/1.png",
+  "version": 3,
+  "private": false
+}

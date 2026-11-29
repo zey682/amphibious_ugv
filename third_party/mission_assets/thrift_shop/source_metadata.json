@@ -1,0 +1,21 @@
+{
+  "createdAt": "2018-01-27T00:46:18Z",
+  "updatedAt": "2026-11-29T00:59:42Z",
+  "name": "Thrift shop",
+  "owner": "OpenRobotics",
+  "description": "A downtown thrift shop.",
+  "likes": 1,
+  "downloads": 512,
+  "filesize": 1650819,
+  "upload_date": "2018-01-27T00:46:18Z",
+  "modify_date": "2023-09-27T17:00:36Z",
+  "license_id": 1,
+  "license_name": "Creative Commons Zero v1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_image": "https://i.creativecommons.org/p/88x31.png",
+  "permission": 0,
+  "url_name": "",
+  "thumbnail_url": "/OpenRobotics/models/Thrift%20shop/tip/files/thumbnails/1.png",
+  "version": 3,
+  "private": false
+}

@@ -1,8 +1,8 @@
 vehicle:
   hull_length: 1.45
   hull_width: 0.80
-  hull_height: 0.40
-  hull_center_z: 0.27
+  hull_height: 0.30
+  hull_center_z: 0.245
   track_length: 1.60
   track_width: 0.18
   track_height: 0.40
@@ -15,7 +15,7 @@ vehicle:
 water:
   density: 1000.0
   surface_z: 0.35
-  min_x: 8.0
-  max_x: 18.0
-  min_y: -4.0
-  max_y: 4.0
+  min_x: 0.9
+  max_x: 25.1
+  min_y: -36.0
+  max_y: 36.0

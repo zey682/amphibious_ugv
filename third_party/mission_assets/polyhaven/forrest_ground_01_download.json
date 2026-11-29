@@ -1,0 +1,16 @@
+[
+  {
+    "path": "forrest_ground_01_Diffuse.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+    "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license"
+  },
+  {
+    "path": "forrest_ground_01_nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg",
+    "sha256": "32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license"
+  }
+]
