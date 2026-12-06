@@ -9,7 +9,6 @@ processes={}
 def run(name,arguments):
  print('$ tools/in_container.sh '+' '.join(arguments),flush=True)
  f=(logs/(a.name+'_'+name+'.log')).open('w');processes[name]=subprocess.Popen([wrapper]+arguments,stdout=f,stderr=subprocess.STDOUT);f.close()
-subprocess.run([wrapper,'python3','/work/tools/run_metadata.py',container,'/work/generated/mission.sdf'],check=True)
 run('仿真导航',['ros2','launch','amphibious_bringup','mission.launch.py','world:=/work/generated/mission.sdf','autostart:=false','output:='+container])
 run('测量',['python3','/work/tools/telemetry_recorder.py',container,'--seconds',str(a.seconds)])
 run('录像',['python3','/work/tools/record_video.py',container+'/视频','--seconds',str(a.seconds)])

@@ -3,7 +3,7 @@ import argparse,json,os,shutil,subprocess,time
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('name',nargs='?',default='自主巡线');p.add_argument('--seconds',type=float,default=900);a=p.parse_args();root=Path(__file__).resolve().parents[1];stage=root.parent/'大作业资料/实时记录/07_城区巡线返回';out=stage/'数据'/a.name;logs=stage/'日志';out.mkdir(parents=True,exist_ok=True);logs.mkdir(parents=True,exist_ok=True);wrapper=str(root/'tools/in_container.sh');dest='/evidence/07_城区巡线返回/数据/'+a.name
 if (out/'telemetry.csv').exists():raise SystemExit('Choose a fresh trial name')
-subprocess.run([wrapper,'python3','/work/tools/run_metadata.py',dest,'/work/generated/patrol.sdf'],check=True);shutil.copy2(root/'generated/urban_guide.json',out/'urban_guide.json')
+shutil.copy2(root/'generated/urban_guide.json',out/'urban_guide.json')
 processes={}
 def start(name,args):
  print('$ tools/in_container.sh '+' '.join(args),flush=True);f=(logs/(a.name+'_'+name+'.log')).open('w');processes[name]=subprocess.Popen([wrapper]+args,stdout=f,stderr=subprocess.STDOUT);f.close()

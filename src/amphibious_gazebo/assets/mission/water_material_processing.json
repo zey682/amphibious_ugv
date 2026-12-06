@@ -1,9 +1,0 @@
-{
-  "sky_source": "/work/third_party/mission_assets/polyhaven/kloofendal_48d_partly_cloudy_puresky.hdr",
-  "sky_license": "CC0",
-  "sky_sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
-  "method": "Reinhard tone map and 6-face DDS cubemap sampling; analytical shallow/deep albedo and capillary normal map",
-  "wave_loads": "Visual geometry and material only; no collision or wave force",
-  "water_visual_visibility_flags": 2,
-  "recommended_gpu_lidar_visibility_mask": 1
-}

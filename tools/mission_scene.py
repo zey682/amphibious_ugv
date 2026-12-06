@@ -192,11 +192,6 @@ def prepare_water_materials():
     with (ASSETS/'river_sky_environment.dds').open('wb') as stream:
         stream.write(b'DDS '+struct.pack('<31I',*header))
         for face in faces:stream.write(face)
-    (ASSETS/'water_material_processing.json').write_text(json.dumps({
-        'sky_source':str(sky_file),'sky_license':'CC0','sky_sha256':hashlib.sha256(sky_file.read_bytes()).hexdigest(),
-        'method':'Reinhard tone map and 6-face DDS cubemap sampling; analytical shallow/deep albedo and capillary normal map',
-        'wave_loads':'Visual geometry and material only; no collision or wave force',
-        'water_visual_visibility_flags':2,'recommended_gpu_lidar_visibility_mask':1},indent=2))
 
 
 def _material(visual, color, albedo=None, normal=None, roughness=.85):
@@ -415,6 +410,6 @@ def populate_mission_scene(world,box):
         dae,_=_mesh_files('urban_cone_'+label,vertices,faces,uv)
         visual=ET.SubElement(link,'visual',name=label);text(ET.SubElement(ET.SubElement(visual,'geometry'),'mesh'),'uri',dae);_material(visual,color)
     base=ET.SubElement(link,'visual',name='rubber_base');text(base,'pose','0 0 -.2875 0 0 0');text(ET.SubElement(ET.SubElement(base,'geometry'),'box'),'size','.48 .48 .025');_material(base,'.07 .08 .075 1')
-    manifest={'name':'riverside_reconnaissance','route_description':'muddy suburban undulations, broken-bridge river crossing, opposite muddy bank, connected city street','terrain':{'x_bounds':[-60,110],'y_bounds':[-80,80],'land_height_m':GROUND_Z,'riverbed_height_m':-.55,'west_slope_x':[0,8],'east_slope_x':[18,26],'collision_mesh':str(terrain[1]),'height_function':'terrain_height in tools/mission_scene.py; actual continuous triangulated surface'},'water':{'surface_z':WATER_Z,'bounds':[.9,25.1,-36,36],'deep_channel_x':[8,18],'surface_visual_collision':False,'visual':str(water[0]),'floating_bodies':floating},'city':{'source':'https://github.com/osrf/citysim','commit':'3928b08e2598f5ead2e9b24640fe1bde262a136d','source_license':'Apache-2.0','model_source':'https://fuel.gazebosim.org/1.0/OpenRobotics/models','model_license':'Per-model pinned Fuel metadata; see third_party/mission_assets/manifest.json','scale':CITY_SCALE,'translation_x':CITY_X,'placements':chosen},'mission_waypoints_world':[[-18,0],[-10,.6],[-2,0],[4,0],[8,-2],[14,-2],[21,-1],[27,0],[34,0],[46,0],[58,0],[68,0]],'start_pose':[-18,0,terrain_height(-18,0)+.12,0,0,0],'model_count':len(world.findall('model')),'limits':['Static collision terrain and simplified track contact do not implement deformable mud.','Water visual ripples do not apply a wave load.','Floating logs require the separately implemented floating-body force plugin.']}
+    manifest={'name':'riverside_reconnaissance','water':{'surface_z':WATER_Z,'bounds':[.9,25.1,-36,36],'floating_bodies':floating},'mission_waypoints_world':[[-18,0],[-10,.6],[-2,0],[4,0],[8,-2],[14,-2],[21,-1],[27,0],[34,0],[46,0],[58,0],[68,0]],'start_pose':[-18,0,terrain_height(-18,0)+.12,0,0,0]}
     (ROOT/'generated/mission_scene_manifest.json').write_text(json.dumps(manifest,indent=2))
     return manifest
