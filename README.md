@@ -31,6 +31,7 @@ amphibious_ugv/
 │   │   ├── src/water_system.cpp         # 10×6×6 体素排水浮力、水动力阻尼与双推进器施力插件
 │   │   ├── src/floating_body_system.cpp # 1440 微元圆柱浮力插件（河道漂浮原木）
 │   │   ├── src/track_visual_system.cpp  # 双侧 36 片履带链板循环运动与负重轮辐条滚动插件
+│   │   ├── src/cinema_camera_system.cpp # 多机位跟拍、侧视特写与高空鸟瞰平滑运镜插件
 │   │   ├── config/bridge.yaml           # ros_gz_bridge 话题映射配置（时钟、传感器、控制指令）
 │   │   └── launch/simulation.launch.py  # 启动 Gazebo 服务端/GUI、桥接节点与静态 TF 发布
 │   │

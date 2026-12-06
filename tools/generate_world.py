@@ -52,15 +52,25 @@ else:
  model.find("plugin[@name='amphibious::WaterSystem']/water_bounds").text='1000 1001 1000 1001'
 ET.SubElement(model,'pose').text=' '.join(map(str,spawn))
 if args.sensors:
- # Passive third-person camera for mission video recording.
- link=model.find("link[@name='base_link']")
- sensor=ET.SubElement(link,'sensor',name='mission_video',type='camera')
- ET.SubElement(sensor,'pose').text='-2.7 -3.0 2.1 0 0.40 0.838'
+ # Multi-angle world director camera driven by CinemaCameraSystem.
+ cam_model=ET.SubElement(world,'model',name='cinema_camera')
+ ET.SubElement(cam_model,'static').text='false'
+ ET.SubElement(cam_model,'pose').text=f'{spawn[0]-2.8} {spawn[1]-1.8} {spawn[2]+1.6} 0 0.35 0.55'
+ cam_link=ET.SubElement(cam_model,'link',name='link')
+ ET.SubElement(cam_link,'kinematic').text='true'
+ ET.SubElement(cam_link,'gravity').text='false'
+ cam_in=ET.SubElement(cam_link,'inertial');ET.SubElement(cam_in,'mass').text='0.1'
+ cam_iner=ET.SubElement(cam_in,'inertia')
+ for tag,val in [('ixx','0.001'),('iyy','0.001'),('izz','0.001'),('ixy','0'),('ixz','0'),('iyz','0')]:ET.SubElement(cam_iner,tag).text=val
+ sensor=ET.SubElement(cam_link,'sensor',name='mission_video',type='camera')
  ET.SubElement(sensor,'always_on').text='true';ET.SubElement(sensor,'update_rate').text='12'
  ET.SubElement(sensor,'topic').text='/video/third_person'
- camera=ET.SubElement(sensor,'camera');ET.SubElement(camera,'horizontal_fov').text='1.2'
+ camera=ET.SubElement(sensor,'camera');ET.SubElement(camera,'horizontal_fov').text='1.18'
  im=ET.SubElement(camera,'image');ET.SubElement(im,'width').text='960';ET.SubElement(im,'height').text='600';ET.SubElement(im,'format').text='R8G8B8'
- clip=ET.SubElement(camera,'clip');ET.SubElement(clip,'near').text='.05';ET.SubElement(clip,'far').text='180'
+ clip=ET.SubElement(camera,'clip');ET.SubElement(clip,'near').text='.08';ET.SubElement(clip,'far').text='180'
+ cam_plug=ET.SubElement(cam_model,'plugin',filename='libamphibious_cinema_camera.so',name='amphibious::CinemaCameraSystem')
+ ET.SubElement(cam_plug,'target_model').text='amphibious'
+ ET.SubElement(cam_plug,'mode').text='patrol' if args.patrol_line else 'mission'
 # Explicit SDF materials retain visibility after fixed-link reduction.
 for visual in model.findall('.//visual'):
  name=visual.get('name','')
