@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="amphibious">
   <xacro:arg name="scale" default="1.0"/>
-  <xacro:arg name="sensors" default="false"/>
-  <xacro:arg name="sensor_profile" default="debug"/>
+  <xacro:arg name="sensors" default="true"/>
+  <xacro:arg name="sensor_profile" default="formal"/>
   <xacro:property name="s" value="${float('$(arg scale)')}"/>
   <xacro:property name="v" value="${xacro.load_yaml('$(find amphibious_description)/config/vehicle.yaml')['vehicle']}"/>
   <xacro:property name="water" value="${xacro.load_yaml('$(find amphibious_description)/config/vehicle.yaml')['water']}"/>
@@ -10,55 +10,149 @@
   <xacro:property name="W" value="${v['hull_width']*s}"/>
   <xacro:property name="H" value="${v['hull_height']*s}"/>
   <xacro:property name="B" value="${v['track_separation']*s}"/>
-  <material name="rescue_orange"><color rgba="0.9 0.30 0.035 1"/></material>
-  <material name="rubber"><color rgba="0.075 0.085 0.10 1"/></material>
-  <material name="hull_blue"><color rgba="0.06 0.18 0.24 1"/></material>
+
+  <material name="rescue_orange"><color rgba="0.90 0.32 0.04 1"/></material>
+  <material name="rubber"><color rgba="0.08 0.09 0.10 1"/></material>
+  <material name="hull_blue"><color rgba="0.14 0.22 0.20 1"/></material>
+  <material name="mount_metal"><color rgba="0.34 0.38 0.40 1"/></material>
+  <material name="gnss_white"><color rgba="0.86 0.88 0.90 1"/></material>
+
   <xacro:macro name="box_inertia" params="m x y z">
-    <mass value="${m}"/><inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/>
+    <mass value="${m}"/>
+    <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/>
   </xacro:macro>
+
   <link name="base_link">
-    <inertial><origin xyz="0 0 ${0.24*s}"/><xacro:box_inertia m="${v['body_mass']*s**3}" x="${L}" y="${W}" z="${H}"/></inertial>
-    <visual name="chassis"><origin xyz="${-0.042414*s} 0 ${0.18*s}"/><geometry><mesh filename="package://amphibious_description/meshes/ozbot_chassis.dae" scale="${s} ${s} ${s}"/></geometry><material name="rescue_orange"/></visual>
-    <visual name="sealed_hull"><origin xyz="0 0 ${v['hull_center_z']*s}"/><geometry><mesh filename="package://amphibious_description/meshes/flotation_hull.stl" scale="${s} ${s} ${s}"/></geometry><material name="hull_blue"/></visual>
-    <collision name="hull_collision"><origin xyz="0 0 ${v['hull_center_z']*s}"/><geometry><box size="${L} ${W} ${H}"/></geometry></collision>
-    <visual name="sensor_deck"><origin xyz="0 0 ${0.405*s}"/><geometry><box size="${1.40*s} ${0.79*s} ${0.025*s}"/></geometry><material name="hull_blue"/></visual>
+    <inertial>
+      <origin xyz="0 0 ${0.24*s}"/>
+      <xacro:box_inertia m="${v['body_mass']*s**3}" x="${L}" y="${W}" z="${H}"/>
+    </inertial>
+    <visual name="chassis">
+      <origin xyz="${-0.042414*s} 0 ${0.18*s}"/>
+      <geometry><mesh filename="package://amphibious_description/meshes/ozbot_chassis.dae" scale="${s} ${s} ${s}"/></geometry>
+      <material name="rescue_orange"/>
+    </visual>
+    <visual name="sealed_hull">
+      <origin xyz="0 0 ${v['hull_center_z']*s}"/>
+      <geometry><mesh filename="package://amphibious_description/meshes/flotation_hull.stl" scale="${s} ${s} ${s}"/></geometry>
+      <material name="hull_blue"/>
+    </visual>
+    <collision name="hull_collision">
+      <origin xyz="0 0 ${v['hull_center_z']*s}"/>
+      <geometry><box size="${L} ${W} ${H}"/></geometry>
+    </collision>
+    <visual name="sensor_deck">
+      <origin xyz="0 0 ${0.405*s}"/>
+      <geometry><box size="${1.40*s} ${0.76*s} ${0.025*s}"/></geometry>
+      <material name="hull_blue"/>
+    </visual>
   </link>
+
   <xacro:macro name="track" params="side sign">
     <link name="${side}_track">
-      <inertial><xacro:box_inertia m="${v['track_mass']*s**3}" x="${v['track_length']*s}" y="${v['track_width']*s}" z="${v['track_height']*s}"/></inertial>
-      <visual><geometry><mesh filename="package://amphibious_description/meshes/track.stl" scale="${v['track_length']*s} ${v['track_width']*s} ${v['track_height']*s}"/></geometry><material name="rubber"/></visual>
+      <inertial>
+        <xacro:box_inertia m="${v['track_mass']*s**3}" x="${v['track_length']*s}" y="${v['track_width']*s}" z="${v['track_height']*s}"/>
+      </inertial>
+      <visual>
+        <geometry><mesh filename="package://amphibious_description/meshes/track.stl" scale="${v['track_length']*s} ${v['track_width']*s} ${v['track_height']*s}"/></geometry>
+        <material name="rubber"/>
+      </visual>
       <collision name="belt_contact"><geometry><box size="${1.20*s} ${v['track_width']*s} ${v['track_height']*s}"/></geometry></collision>
       <collision name="front_contact"><origin xyz="${0.60*s} 0 0" rpy="${pi/2} 0 0"/><geometry><cylinder radius="${0.20*s}" length="${v['track_width']*s}"/></geometry></collision>
       <collision name="rear_contact"><origin xyz="${-0.60*s} 0 0" rpy="${pi/2} 0 0"/><geometry><cylinder radius="${0.20*s}" length="${v['track_width']*s}"/></geometry></collision>
     </link>
-    <joint name="${side}_track_mount" type="fixed"><parent link="base_link"/><child link="${side}_track"/><origin xyz="0 ${sign*B/2} ${v['track_height']*s/2}"/></joint>
+    <joint name="${side}_track_mount" type="fixed">
+      <parent link="base_link"/><child link="${side}_track"/>
+      <origin xyz="0 ${sign*B/2} ${v['track_height']*s/2}"/>
+    </joint>
     <gazebo reference="${side}_track_mount"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
     <gazebo reference="${side}_track"><mu1>1.0</mu1><mu2>1.0</mu2><kp>1000000</kp><kd>100</kd></gazebo>
-    <gazebo><plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController"><link>${side}_track</link><min_velocity>-1.2</min_velocity><max_velocity>1.2</max_velocity><min_acceleration>-1.5</min_acceleration><max_acceleration>1.5</max_acceleration><max_command_age>0.5</max_command_age></plugin></gazebo>
+    <gazebo>
+      <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+        <link>${side}_track</link>
+        <min_velocity>-1.2</min_velocity><max_velocity>1.2</max_velocity>
+        <min_acceleration>-1.5</min_acceleration><max_acceleration>1.5</max_acceleration>
+        <max_command_age>0.5</max_command_age>
+      </plugin>
+    </gazebo>
   </xacro:macro>
-  <xacro:track side="left" sign="1"/><xacro:track side="right" sign="-1"/>
+  <xacro:track side="left" sign="1"/>
+  <xacro:track side="right" sign="-1"/>
+
   <xacro:macro name="thruster" params="side sign">
-    <link name="${side}_thruster"><visual><origin rpy="0 ${pi/2} 0"/><geometry><cylinder radius="${0.085*s}" length="${0.18*s}"/></geometry><material name="rubber"/></visual></link>
-    <joint name="${side}_thruster_mount" type="fixed"><parent link="base_link"/><child link="${side}_thruster"/><origin xyz="${-L/2} ${sign*0.27*s} ${0.13*s}"/></joint>
+    <link name="${side}_thruster">
+      <visual name="thruster_pod">
+        <origin rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="${0.068*s}" length="${0.18*s}"/></geometry>
+        <material name="rubber"/>
+      </visual>
+      <visual name="thruster_shroud">
+        <origin xyz="${-0.06*s} 0 0" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="${0.088*s}" length="${0.075*s}"/></geometry>
+        <material name="mount_metal"/>
+      </visual>
+      <visual name="thruster_strut">
+        <origin xyz="${0.02*s} 0 ${0.07*s}"/>
+        <geometry><box size="${0.06*s} ${0.024*s} ${0.10*s}"/></geometry>
+        <material name="mount_metal"/>
+      </visual>
+    </link>
+    <joint name="${side}_thruster_mount" type="fixed">
+      <parent link="base_link"/><child link="${side}_thruster"/>
+      <origin xyz="${-L/2 - 0.02*s} ${sign*0.27*s} ${0.14*s}"/>
+    </joint>
   </xacro:macro>
-  <xacro:thruster side="left" sign="1"/><xacro:thruster side="right" sign="-1"/>
+  <xacro:thruster side="left" sign="1"/>
+  <xacro:thruster side="right" sign="-1"/>
+
   <gazebo>
-    <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle"><left_track><link>left_track</link></left_track><right_track><link>right_track</link></right_track><tracks_separation>${B}</tracks_separation><tracks_height>${v['track_height']*s}</tracks_height><steering_efficiency>${v['steering_efficiency']}</steering_efficiency><topic>/amphibious/cmd_vel</topic><odom_topic>/amphibious/track_odom</odom_topic><tf_topic>/amphibious/track_tf</tf_topic><frame_id>odom</frame_id><child_frame_id>base_link</child_frame_id><odom_publish_frequency>30</odom_publish_frequency></plugin>
-    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher"><odom_frame>world</odom_frame><robot_base_frame>base_link</robot_base_frame><odom_topic>/amphibious/ground_truth</odom_topic><odom_publish_frequency>50</odom_publish_frequency><dimensions>3</dimensions></plugin>
-    <plugin filename="libamphibious_water.so" name="amphibious::WaterSystem"><link>base_link</link><hull_size>${L} ${W} ${H}</hull_size><hull_center>0 0 ${v['hull_center_z']*s}</hull_center><water_bounds>${water['min_x']} ${water['max_x']} ${water['min_y']} ${water['max_y']}</water_bounds><water_level>${water['surface_z']}</water_level><fluid_density>${water['density']}</fluid_density><thruster_height>${0.13*s}</thruster_height><thruster_immersion_depth>${0.08*s}</thruster_immersion_depth><thruster_separation>${0.54*s}</thruster_separation></plugin>
+    <plugin filename="gz-sim-tracked-vehicle-system" name="gz::sim::systems::TrackedVehicle">
+      <left_track><link>left_track</link></left_track>
+      <right_track><link>right_track</link></right_track>
+      <tracks_separation>${B}</tracks_separation>
+      <tracks_height>${v['track_height']*s}</tracks_height>
+      <steering_efficiency>${v['steering_efficiency']}</steering_efficiency>
+      <topic>/amphibious/cmd_vel</topic>
+      <odom_topic>/amphibious/track_odom</odom_topic>
+      <tf_topic>/amphibious/track_tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/amphibious/ground_truth</odom_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+    <plugin filename="libamphibious_water.so" name="amphibious::WaterSystem">
+      <link>base_link</link>
+      <hull_size>${L} ${W} ${H}</hull_size>
+      <hull_center>0 0 ${v['hull_center_z']*s}</hull_center>
+      <water_bounds>${water['min_x']} ${water['max_x']} ${water['min_y']} ${water['max_y']}</water_bounds>
+      <water_level>${water['surface_z']}</water_level>
+      <fluid_density>${water['density']}</fluid_density>
+      <thruster_height>${0.13*s}</thruster_height>
+      <thruster_immersion_depth>${0.08*s}</thruster_immersion_depth>
+      <thruster_separation>${0.54*s}</thruster_separation>
+    </plugin>
   </gazebo>
-<gazebo>
-  <plugin filename="libamphibious_track_visual.so" name="amphibious::TrackVisualSystem">
-    <scale>${s}</scale>
-    <half_straight_length>0.60</half_straight_length>
-    <path_radius>0.176</path_radius>
-    <track_width>0.18</track_width>
-    <pad_count>36</pad_count>
-    <update_rate>25</update_rate>
-    <replace_track_visuals>true</replace_track_visuals>
-  </plugin>
-</gazebo>
+
+  <gazebo>
+    <plugin filename="libamphibious_track_visual.so" name="amphibious::TrackVisualSystem">
+      <scale>${s}</scale>
+      <half_straight_length>0.60</half_straight_length>
+      <path_radius>0.176</path_radius>
+      <track_width>0.18</track_width>
+      <pad_count>36</pad_count>
+      <update_rate>25</update_rate>
+      <replace_track_visuals>true</replace_track_visuals>
+    </plugin>
+  </gazebo>
 
   <xacro:include filename="sensors.xacro"/>
-  <xacro:if value="$(arg sensors)"><xacro:sensor_suite profile="$(arg sensor_profile)" scale="${s}"/></xacro:if>
+  <xacro:if value="$(arg sensors)">
+    <xacro:sensor_suite profile="$(arg sensor_profile)" scale="${s}"/>
+  </xacro:if>
 </robot>

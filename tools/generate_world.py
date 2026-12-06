@@ -67,9 +67,10 @@ for visual in model.findall('.//visual'):
  color=None
  if 'chassis' in name:color='.83 .38 .055 1'
  elif 'sealed_hull' in name or 'sensor_deck' in name:color='.16 .22 .18 1'
- elif 'post' in name or 'plate' in name or 'bracket' in name or 'mast' in name or 'foot' in name:color='.36 .40 .40 1'
- elif 'housing' in name:color='.035 .045 .05 1'
- elif 'lens' in name:color='.03 .18 .26 1'
+ elif 'gnss_antenna' in name:color='.88 .90 .92 1'
+ elif any(k in name for k in ['post','plate','bracket','mast','foot','rack','stanchion','shroud','strut','lidar_cap','gnss_stand']):color='.36 .40 .42 1'
+ elif any(k in name for k in ['housing','lidar_drum','thruster_pod']):color='.05 .06 .07 1'
+ elif 'lens' in name:color='.03 .22 .32 1'
  if color:
   material=visual.find('material')
   if material is None:material=ET.SubElement(visual,'material')

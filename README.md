@@ -23,8 +23,8 @@ amphibious_ugv/
 │   ├── amphibious_description/          # [第 1 层] 整车与传感器建模层
 │   │   ├── config/vehicle.yaml          # 车体/履带几何尺寸、质量、缩放比例与吃水参数
 │   │   ├── meshes/                      # 底盘 DAE 网格、履带 STL 与密封下船体网格
-│   │   ├── urdf/amphibious.urdf.xacro   # 参数化车体、双侧履带、36 片链板、尾推进器与惯量宏
-│   │   ├── urdf/sensors.xacro           # 8×RGB、2×RGB-D、128 线激光雷达、IMU、GNSS 及实体支架
+│   │   ├── urdf/amphibious.urdf.xacro   # 参数化车体、双侧履带、36 片链板、尾导管推进器与惯量宏
+│   │   ├── urdf/sensors.xacro           # 车顶环视顶架、8×单目RGB、2×宽幅双目RGB-D、128线雷达、IMU与GNSS
 │   │   └── launch/display.launch.py     # 独立加载 URDF/TF 树并在 RViz2 检查模型
 │   │
 │   ├── amphibious_gazebo/               # [第 2 层] 物理仿真插件与桥接层
