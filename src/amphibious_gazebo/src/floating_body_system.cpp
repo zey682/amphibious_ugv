@@ -16,8 +16,7 @@
 #include <gz/transport/Node.hh>
 
 namespace amphibious {
-/// Distributed buoyancy for a freely moving solid cylinder with local X axis.
-/// Every force follows measured pose/velocity. The system never sets body pose.
+/// Distributed buoyancy and hydrodynamic drag plugin for floating cylinders.
 class FloatingBodySystem : public gz::sim::System,
                            public gz::sim::ISystemConfigure,
                            public gz::sim::ISystemPreUpdate {
@@ -53,8 +52,7 @@ class FloatingBodySystem : public gz::sim::System,
     volume_ = pi * radius_ * radius_ * length_;
     if (mass_ >= density_ * volume_)
       throw std::runtime_error("FloatingBodySystem: configured cylinder cannot float in this fluid");
-    // Equal-volume cylindrical quadrature: sqrt(radial area coordinate).
-    // A narrow vertical smoothing band represents partial volume cells.
+    // Equal-volume cylindrical quadrature with vertical smoothing band.
     constexpr int nx = 10, nr = 6, na = 24;
     for (int ix = 0; ix < nx; ++ix)
       for (int ir = 0; ir < nr; ++ir)

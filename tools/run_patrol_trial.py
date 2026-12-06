@@ -9,7 +9,7 @@ def start(name,args):
  print('$ tools/in_container.sh '+' '.join(args),flush=True);f=(logs/(a.name+'_'+name+'.log')).open('w');processes[name]=subprocess.Popen([wrapper]+args,stdout=f,stderr=subprocess.STDOUT);f.close()
 start('录像',['python3','/work/tools/record_video.py',dest+'/视频','--seconds',str(a.seconds)])
 start('录包',['ros2','bag','record','--use-sim-time','-o',dest+'/bag','/clock','/tf','/tf_static','/map','/scan','/ground_truth/odom','/odom','/gnss/fix','/cmd_vel','/control/source','/line/state','/line/error','/line/debug_image','/rgb_0/image','/trajectory'])
-start('相机巡线',['ros2','launch','amphibious_navigation','urban_patrol.launch.py','output:='+dest])
+start('相机巡线',['ros2','launch','amphibious_bringup','patrol.launch.py','output:='+dest])
 began=time.monotonic()
 try:
  while time.monotonic()-began<a.seconds:

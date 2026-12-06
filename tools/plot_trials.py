@@ -18,6 +18,8 @@ plt.rcParams.update({'font.size':10,'axes.grid':True,'grid.alpha':.3,'figure.dpi
 fig,axes=plt.subplots(3,2,figsize=(10,8),constrained_layout=True)
 for ax,key,label in zip(axes.flat,['x','y','u','v','r','z'],['World x (m)','World y (m)','Body longitudinal speed u (m/s)','Body lateral speed v (m/s)','Yaw rate r (rad/s)','Base height z (m)']):
  ax.plot(t,data[key],lw=1.2);ax.set(xlabel='Simulation elapsed time (s)',ylabel=label)
+ if key=='z' and np.ptp(data[key])<0.01:
+  mid=float(np.mean(data[key]));ax.set_ylim(mid-0.05,mid+0.05)
 fig.suptitle('Gazebo ground-truth odometry: unfiltered measurements');fig.savefig(root/'motion_curves.png');fig.savefig(root/'motion_curves.pdf');plt.close(fig)
 fig,ax=plt.subplots(figsize=(7,6),constrained_layout=True);ax.plot(data['x'],data['y'],label='Ground truth');
 if args.guide:

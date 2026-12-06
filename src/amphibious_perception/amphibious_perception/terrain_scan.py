@@ -1,9 +1,4 @@
-"""Build a gravity-level planar scan after removing locally continuous terrain.
-
-Input points use the actual lidar message and timestamped TF. Grid minima and
-neighbor continuity estimate terrain; no world elevation or scene labels enter
-this processing path.
-"""
+"""Gravity-aligned local ground filter projecting 3D lidar to 2D /scan."""
 import json
 import math
 import time
@@ -29,13 +24,7 @@ def rotation_matrix(rotation):
 
 def terrain_obstacles(points,cell_size=.55,min_height=.15,max_height=2.,ground_clearance=.18,
                       maximum_ground_slope=.35,neighbor_steps=4,range_min=1.05,range_max=27.):
-    """Return measured obstacle points plus grid statistics.
-
-    Min-plus neighbor propagation supplies a lower terrain envelope in shadowed
-    cells. Its per-meter slope bound allows ramps to rise without treating each
-    raised cell as a wall. A detached thin return with no ground neighbors is
-    retained conservatively instead of silently calling it ground.
-    """
+    """Filter continuous sloped ground via min-plus neighbor envelope."""
     points=np.asarray(points,dtype=np.float64).reshape(-1,3)
     finite=np.all(np.isfinite(points),axis=1);clean=points[finite];distance=np.hypot(clean[:,0],clean[:,1]);keep=(distance>=range_min)&(distance<=range_max)&(clean[:,2]>=-3.)&(clean[:,2]<=max_height)
     clean=clean[keep]

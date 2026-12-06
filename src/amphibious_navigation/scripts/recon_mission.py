@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Advance reconnaissance waypoints using online SLAM and the Nav2 action.
-
-Known scene start/route coordinates are transformed once using the initial map
-TF. Navigation decisions use live map, scan, camera and odometry messages.
-Gazebo ground-truth topics are never subscribed to by this coordinator.
-"""
+"""Mission state and Nav2 goal manager for amphibious reconnaissance."""
 import hashlib
 import json
 import math
@@ -47,16 +42,14 @@ def route_points(manifest, spacing, final_x):
     for a,b in zip(clipped,clipped[1:]):
         count=max(1,math.ceil(math.hypot(b[0]-a[0],b[1]-a[1])/spacing))
         for i in range(1,count+1):dense.append([a[0]+(b[0]-a[0])*i/count,a[1]+(b[1]-a[1])*i/count])
-    # Checkpoints on open water force a boat to stop and rotate beside moving
-    # debris. Keep entry/exit checkpoints and let Nav2 follow one continuous
-    # measured-obstacle path across the water instead.
+    # Keep entry/exit checkpoints across water to avoid stop-and-turn mid-river.
     water_min, water_max = manifest['water']['bounds'][:2]
     return [point for point in dense if not water_min+1.0 < point[0] < water_max+1.0]
 
 
-class ReconMission(Node):
+class MissionManager(Node):
     def __init__(self):
-        super().__init__('recon_mission')
+        super().__init__('mission_manager')
         defaults={'global_frame':'odom','manifest':'/work/generated/mission_scene_manifest.json','output':'/evidence/06_连续任务/数据/新任务','autostart':False,'require_camera':True,'final_world_x':64.,'waypoint_spacing':5.,'land_speed_limit':.55,'water_speed_limit':.30,'sensor_timeout':1.,'sensor_failure_grace':.8,'startup_timeout':45.,'maximum_goal_seconds':180.,'maximum_retries':1,'maximum_start_displacement':.30}
         for name,value in defaults.items():self.declare_parameter(name,value)
         manifest=Path(self.get_parameter('manifest').value);self.manifest=json.loads(manifest.read_text());self.world_route=route_points(self.manifest,self.p('waypoint_spacing'),self.p('final_world_x'));self.out=Path(self.p('output'));self.out.mkdir(parents=True,exist_ok=True)
@@ -132,7 +125,7 @@ class ReconMission(Node):
         self.start_time=self.now();path=RosPath();path.header.frame_id=self.frame;path.header.stamp=self.get_clock().now().to_msg()
         for x,y,heading in self.map_route:
             pose=PoseStamped();pose.header=path.header;pose.pose.position.x=x;pose.pose.position.y=y;pose.pose.orientation.z=math.sin(heading/2);pose.pose.orientation.w=math.cos(heading/2);path.poses.append(pose)
-        self.route_pub.publish(path);(self.out/'mission_path.json').write_text(json.dumps({'manifest_sha256':self.manifest_hash,'alignment_time_s':self.now(),'navigation_frame':self.frame,'known_world_start_pose':start,'initial_navigation_pose':self.pose,'world_to_navigation_xyyaw':self.transform,'world_waypoints':self.world_route,'navigation_waypoints':self.map_route,'method':'Single initial TF alignment to known design start; no ground-truth feedback'},indent=2));self.event('route_aligned',initial_navigation_pose=self.pose,world_to_navigation_xyyaw=self.transform,waypoint_count=len(self.map_route));self.state='ready'
+        self.route_pub.publish(path);(self.out/'mission_path.json').write_text(json.dumps({'manifest_sha256':self.manifest_hash,'alignment_time_s':self.now(),'navigation_frame':self.frame,'known_world_start_pose':start,'initial_navigation_pose':self.pose,'world_to_navigation_xyyaw':self.transform,'world_waypoints':self.world_route,'navigation_waypoints':self.map_route,'method':'Single initial TF alignment to start pose'},indent=2));self.event('route_aligned',initial_navigation_pose=self.pose,world_to_navigation_xyyaw=self.transform,waypoint_count=len(self.map_route));self.state='ready'
 
     def estimated_world_pose(self):
         if self.pose is None or self.transform is None:return None
@@ -208,7 +201,7 @@ class ReconMission(Node):
         self.cancel_goal();self.state='failed';self.failure_reason=reason;self.set_stop(True);self.event('failed',reason=reason);self.save_summary()
     def finish(self):self.state='complete';self.event('complete',completed_goals=self.completed,estimated_navigation_pose=self.pose,estimated_world_pose=self.estimated_world_pose());self.save_summary()
     def save_summary(self):
-        (self.out/'mission_summary.json').write_text(json.dumps({'state':self.state,'failure_reason':self.failure_reason,'elapsed_sim_seconds':self.now()-self.start_time if self.start_time is not None else None,'completed_goals':self.completed,'skipped_occupied_intermediate_waypoints':self.skipped,'world_route_points':len(self.world_route),'next_index':self.index,'final_navigation_pose_estimate':self.pose,'final_world_pose_estimate':self.estimated_world_pose(),'manifest_sha256':self.manifest_hash,'measurement_counts':self.message_counts,'position_source':'GNSS/IMU odom-to-base TF; world coordinate estimate from one initial alignment','ground_truth_used_for_control':False},indent=2))
+        (self.out/'mission_summary.json').write_text(json.dumps({'state':self.state,'failure_reason':self.failure_reason,'elapsed_sim_seconds':self.now()-self.start_time if self.start_time is not None else None,'completed_goals':self.completed,'skipped_occupied_intermediate_waypoints':self.skipped,'world_route_points':len(self.world_route),'next_index':self.index,'final_navigation_pose_estimate':self.pose,'final_world_pose_estimate':self.estimated_world_pose(),'manifest_sha256':self.manifest_hash,'measurement_counts':self.message_counts,'position_source':'GNSS/IMU odom-to-base TF'},indent=2))
 
     def start_service(self,request,response):
         if self.state in ['failed','complete']:response.success=False;response.message='Use a new output directory and fresh run after completion or failure';return response
@@ -238,7 +231,7 @@ class ReconMission(Node):
                     elif self.state=='navigating' and self.goal_started is not None and now-self.goal_started>self.p('maximum_goal_seconds'):
                         self.cancel_goal();self.goal_failed('goal_time_limit')
         if now-self.last_status>=.5 or now<self.last_status:
-            self.last_status=now;self.status_pub.publish(String(data=json.dumps({'t':now,'state':self.state,'phase':self.phase,'waypoint_index':self.index,'waypoint_count':len(self.world_route),'completed_goals':self.completed,'navigation_pose_estimate':self.pose,'world_pose_estimate':self.estimated_world_pose(),'readiness_wait':reasons,'sensor_ages_s':{topic:self.age(topic) for topic in ['/scan','/odom','/depth_front/image','/depth_front/depth']},'scan_finite_ranges':self.scan_finite,'nav2_feedback':self.feedback,'ground_truth_used_for_control':False})))
+            self.last_status=now;self.status_pub.publish(String(data=json.dumps({'t':now,'state':self.state,'phase':self.phase,'waypoint_index':self.index,'waypoint_count':len(self.world_route),'completed_goals':self.completed,'navigation_pose_estimate':self.pose,'world_pose_estimate':self.estimated_world_pose(),'readiness_wait':reasons,'sensor_ages_s':{topic:self.age(topic) for topic in ['/scan','/odom','/depth_front/image','/depth_front/depth']},'scan_finite_ranges':self.scan_finite,'nav2_feedback':self.feedback})))
             if self.pose is not None:
                 p=PoseStamped();p.header=self.last_tf.header;p.pose.position.x=self.pose[0];p.pose.position.y=self.pose[1];p.pose.orientation=self.last_tf.transform.rotation;self.visited.header.stamp=p.header.stamp;self.visited.poses.append(p)
                 if len(self.visited.poses)>6000:self.visited.poses=self.visited.poses[-6000:]
@@ -246,7 +239,7 @@ class ReconMission(Node):
 
 
 def main():
-    rclpy.init();node=ReconMission()
+    rclpy.init();node=MissionManager()
     try:rclpy.spin(node)
     finally:
         if rclpy.ok():node.cancel_goal()

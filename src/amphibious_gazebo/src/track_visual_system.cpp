@@ -38,8 +38,7 @@ struct Wheel { double x; double z; double radius; std::vector<gz::sim::Entity> s
 struct Belt { gz::sim::Entity link; std::string name; int outward; std::vector<MovingPad> pads; std::vector<Wheel> wheels; };
 }
 
-/// Visual articulation driven by TrackController's limited surface travel.
-/// Physical traction remains in the existing continuous track collision model.
+/// Track pad and wheel spoke animation driven by TrackController surface travel.
 class TrackVisualSystem : public gz::sim::System,
                           public gz::sim::ISystemConfigure,
                           public gz::sim::ISystemPreUpdate {
@@ -82,7 +81,7 @@ class TrackVisualSystem : public gz::sim::System,
         const auto pad = AddBox(creator, belt.link, suffix,
             {pitch * 0.87, width_ * 1.04, 0.025 * scale_}, pose,
             {0.105f, 0.115f, 0.125f, 1});
-        // Individual raised grousers make circulation visible under flat light.
+        // Alternating grouser color makes track circulation visually clear.
         const auto color = i % 9 == 0 ? gz::math::Color(0.72f, 0.45f, 0.12f, 1)
                                      : gz::math::Color(0.31f, 0.34f, 0.36f, 1);
         const auto grouser = AddBox(creator, belt.link, suffix + "_grouser",
@@ -139,8 +138,7 @@ class TrackVisualSystem : public gz::sim::System,
     for (int index = 0; index < 2; ++index) {
       const auto &sample = samples[index];
       if (!sample.valid) continue;
-      // Short interpolation between the controller's actual 50Hz travel samples.
-      // Stale streams hold their final position and never invent continuing motion.
+      // Short linear interpolation between 50 Hz TrackController travel samples.
       const double age = now - sample.stamp;
       const double travel = sample.travel + ((age >= 0 && age <= 0.08) ? sample.velocity * age : 0);
       auto &belt = belts_[index];

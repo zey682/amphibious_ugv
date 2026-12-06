@@ -1,5 +1,4 @@
-"""Detect orange tapered objects, validate registered depth, and publish surfaces."""
-from collections import deque
+"""HSV + shape + registered depth cone detector."""
 import json
 from pathlib import Path
 import cv2
@@ -13,9 +12,11 @@ from cv_bridge import CvBridge
 from geometry_msgs.msg import PointStamped
 from std_msgs.msg import Bool, String
 
+from .common import RgbdSynchronizer, stamp_seconds
+
 
 def orange_candidates(rgb, minimum_area=24):
-    """Return color/shape candidates; score is a heuristic, not a model probability."""
+    """Extract orange tapered cone candidates via HSV segmentation."""
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     mask = cv2.inRange(hsv, np.array([0, 130, 90]), np.array([17, 255, 255]))
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
@@ -83,9 +84,7 @@ class ConeDetector(Node):
         self.log = (self.out / 'detections.jsonl').open('w')
         self.k = None
         self.bridge = CvBridge()
-        self.colors = deque(maxlen=6)
-        self.depths = deque(maxlen=6)
-        self.last_processed = -1.0
+        self.sync = RgbdSynchronizer(maxlen=6)
         self.saved = -10.0
         self.pub = self.create_publisher(PointCloud2, '/vision/cone_points', 10)
         self.center = self.create_publisher(PointStamped, '/vision/cone_center', 10)
@@ -99,37 +98,27 @@ class ConeDetector(Node):
         self.create_subscription(Image, '/depth_front/image', self.image_cb,
                                  qos_profile_sensor_data)
 
-    @staticmethod
-    def stamp(message):
-        return message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
-
     def info(self, message):
         self.k = message.k
         self.process_pairs()
 
     def depth_cb(self, message):
-        self.depths.append((self.stamp(message), message))
+        self.sync.push_depth(message)
         self.process_pairs()
 
     def image_cb(self, message):
-        self.colors.append((self.stamp(message), message))
+        self.sync.push_color(message)
         self.process_pairs()
 
     def process_pairs(self):
-        if self.k is None or not self.depths:
+        if self.k is None:
             return
         tolerance = self.get_parameter('depth_tolerance').value
-        for stamp, color_msg in list(self.colors):
-            if stamp <= self.last_processed:
-                continue
-            depth_stamp, depth_msg = min(self.depths, key=lambda pair: abs(pair[0] - stamp))
-            if abs(depth_stamp - stamp) > tolerance:
-                continue
-            self.last_processed = stamp
-            self.detect(color_msg, depth_msg, abs(depth_stamp - stamp))
+        for color_msg, depth_msg, skew in self.sync.pop_pairs(tolerance):
+            self.detect(color_msg, depth_msg, skew)
 
     def detect(self, message, depth_message, sync_error):
-        stamp = self.stamp(message)
+        stamp = stamp_seconds(message)
         rgb = self.bridge.imgmsg_to_cv2(message, desired_encoding='rgb8')
         depth = self.bridge.imgmsg_to_cv2(depth_message, desired_encoding='32FC1')
         if depth.shape != rgb.shape[:2]:
@@ -153,7 +142,7 @@ class ConeDetector(Node):
             points = np.column_stack(((cols - self.k[2]) * z / self.k[0],
                                       (rows - self.k[5]) * z / self.k[4], z)).astype(np.float32)
             extent = np.ptp(points, axis=0)
-            # Estimated size rejects orange facades and small distant texture marks.
+            # Filter by physical cone bounding dimensions to reject building facades.
             if not (0.08 <= extent[0] <= 1.2 and 0.12 <= extent[1] <= 1.4):
                 continue
             candidate.update(points=points[::3], optical_center_m=np.median(points, axis=0),

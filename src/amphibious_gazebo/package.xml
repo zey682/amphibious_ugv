@@ -1,1 +1,25 @@
-<?xml version="1.0"?><package format="3"><name>amphibious_gazebo</name><version>0.1.0</version><description>Tracked amphibious vehicle simulation.</description><maintainer email="student@example.com">Course project</maintainer><license>Apache-2.0</license><buildtool_depend>ament_cmake</buildtool_depend><depend>ros_gz_sim</depend><depend>ros_gz_bridge</depend><depend>gz_sim_vendor</depend><depend>gz_plugin_vendor</depend><depend>gz_transport_vendor</depend><depend>gz_msgs_vendor</depend><depend>gz_math_vendor</depend><exec_depend>amphibious_control</exec_depend><export><build_type>ament_cmake</build_type></export></package>
+<?xml version="1.0"?>
+<package format="3">
+  <name>amphibious_gazebo</name>
+  <version>0.1.0</version>
+  <description>Gazebo Harmonic simulation plugins, world assets, and ros_gz_bridge setup.</description>
+  <maintainer email="1120243547@bit.edu.cn">Zhang Enyan</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ros_gz_sim</depend>
+  <depend>ros_gz_bridge</depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+  <depend>gz_transport_vendor</depend>
+  <depend>gz_msgs_vendor</depend>
+  <depend>gz_math_vendor</depend>
+
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>amphibious_description</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

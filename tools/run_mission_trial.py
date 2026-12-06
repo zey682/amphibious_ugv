@@ -10,7 +10,7 @@ def run(name,arguments):
  print('$ tools/in_container.sh '+' '.join(arguments),flush=True)
  f=(logs/(a.name+'_'+name+'.log')).open('w');processes[name]=subprocess.Popen([wrapper]+arguments,stdout=f,stderr=subprocess.STDOUT);f.close()
 subprocess.run([wrapper,'python3','/work/tools/run_metadata.py',container,'/work/generated/mission.sdf'],check=True)
-run('仿真导航',['ros2','launch','amphibious_navigation','mission_navigation.launch.py','world:=/work/generated/mission.sdf','autostart:=false','output:='+container])
+run('仿真导航',['ros2','launch','amphibious_bringup','mission.launch.py','world:=/work/generated/mission.sdf','autostart:=false','output:='+container])
 run('测量',['python3','/work/tools/telemetry_recorder.py',container,'--seconds',str(a.seconds)])
 run('录像',['python3','/work/tools/record_video.py',container+'/视频','--seconds',str(a.seconds)])
 run('录包',['ros2','bag','record','--use-sim-time','-o',container+'/bag','/clock','/tf','/tf_static','/ground_truth/odom','/odom','/track/odom_raw','/imu/data','/gnss/fix','/perception/terrain_obstacles','/perception/terrain_scan_status','/scan','/map','/cmd_vel','/cmd_vel/navigation','/actuators/thruster_forces','/actuators/status','/control/source','/mission/state','/mission/path','/mission/visited_path','/vision/obstacle_points','/vision/obstacle_status','/depth_front/image','/depth_front/depth','/depth_front/camera_info','/vision/debug_image','/vision/detection_status','/vision/cone_points','/vision/cone_center','/global_costmap/costmap','/plan','/water/submerged_fraction','/water/buoyancy_n']+[f'/obstacles/{name}/state' for name in ['floating_log_0','floating_log_1','floating_log_2']]+[f'/obstacles/{name}/contacts' for name in ['floating_log_0','floating_log_1','floating_log_2','urban_cone']])

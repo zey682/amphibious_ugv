@@ -59,8 +59,7 @@ class WaterSystem : public gz::sim::System,
     const auto velocity = link_.WorldLinearVelocity(ecm);
     const auto angular = link_.WorldAngularVelocity(ecm);
     if (!pose || !velocity || !angular) return;
-    // Vertical column quadrature approximates partial submersion at moderate tilt.
-    // Each force uses its own application point, retaining roll/pitch restoration.
+    // 10x6x6 volume quadrature for buoyancy and restoring roll/pitch moments.
     constexpr int nx = 10, ny = 6, nz = 6;
     const double dz = size_.Z() / nz;
     const double volume = size_.X() * size_.Y() * size_.Z() / (nx * ny * nz);
@@ -79,7 +78,7 @@ class WaterSystem : public gz::sim::System,
         const double force = density_ * 9.81 * displaced;
         wet_volume += displaced; buoyancy += force;
         const auto point_velocity = *velocity + angular->Cross(pose->Rot().RotateVector(local));
-        // The per-volume vertical term dissipates heave without imposing a pose.
+        // Vertical hydrodynamic damping per displaced volume element.
         link_.AddWorldForce(ecm, gz::math::Vector3d(0, 0,
           force - 650.0 * displaced * point_velocity.Z()), local);
       }
@@ -98,8 +97,7 @@ class WaterSystem : public gz::sim::System,
         const gz::math::Vector3d point(-size_.X()/2, side*separation_/2, thruster_height_);
         const auto world = pose->Pos() + pose->Rot().RotateVector(point);
         const double immersed = InWater(world) ? std::clamp((level_ - world.Z()) / immersion_depth_, 0.0, 1.0) : 0;
-        // ROS generates force from measured GNSS/IMU odometry. This physics
-        // system only applies the requested force at each propeller position.
+        // Apply thruster force at each propeller mount scaled by immersion.
         const double thrust = (side > 0 ? command_left : command_right) * immersed;
         link_.AddWorldForce(ecm, pose->Rot().RotateVector(gz::math::Vector3d(thrust,0,0)), point);
       }

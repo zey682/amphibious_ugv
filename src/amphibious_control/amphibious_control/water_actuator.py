@@ -1,8 +1,4 @@
-"""Measured-velocity feedback for left/right water thruster forces.
-
-This node commands forces, never vehicle pose or velocity. Immersion and force
-application at the physical thruster mounts remain in the water physics plugin.
-"""
+"""Closed-loop water thruster force controller."""
 import json
 import math
 

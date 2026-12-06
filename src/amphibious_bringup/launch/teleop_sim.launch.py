@@ -1,0 +1,24 @@
+"""Bring up Gazebo simulation and control layer for manual teleoperation and bag recording."""
+from pathlib import Path
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from ament_index_python.packages import get_package_share_directory
+
+
+def generate_launch_description():
+    gazebo = Path(get_package_share_directory('amphibious_gazebo'))
+    control = Path(get_package_share_directory('amphibious_control'))
+
+    return LaunchDescription([
+        DeclareLaunchArgument('world', default_value='/work/generated/land_test.sdf'),
+        DeclareLaunchArgument('gui', default_value='true'),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(gazebo / 'launch/simulation.launch.py')),
+            launch_arguments={'world': LaunchConfiguration('world'), 'gui': LaunchConfiguration('gui')}.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(control / 'launch/control.launch.py')),
+        ),
+    ])

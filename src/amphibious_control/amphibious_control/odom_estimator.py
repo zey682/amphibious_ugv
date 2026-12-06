@@ -1,9 +1,4 @@
-"""Planar track-speed integration with heading measured by the mounted IMU.
-
-The raw TrackedVehicle pose is retained on /track/odom_raw. Its yaw integrates
-equivalent track travel and includes the configured steering efficiency. This
-node uses measured IMU attitude instead; it never subscribes to ground truth.
-"""
+"""GNSS/IMU-assisted planar odometry estimator."""
 import json
 import math
 
@@ -131,7 +126,7 @@ class OdomEstimator(Node):
             'yaw_origin_rad': self.yaw_reference, 'last_error': self.last_error,
             'last_gnss_stamp_s': self.gnss_position[0] if self.gnss_position else None,
             'sources': ['imu/data attitude and angular velocity', 'track/odom_raw interpolation', 'gnss/fix measured position'],
-            'position_model': 'GNSS-assisted planar odometry; no ground-truth topic input'})))
+            'position_model': 'GNSS-assisted planar odometry'})))
 
     def imu(self, message):
         current_time = stamp_seconds(message.header)
@@ -205,8 +200,7 @@ class OdomEstimator(Node):
         q.x, q.y, q.z, q.w = orientation
         odometry.twist.twist.linear.x = speed
         odometry.twist.twist.angular.x, odometry.twist.twist.angular.y, odometry.twist.twist.angular.z = angular_velocity
-        # Engineering covariance bounds; these have not been identified from
-        # real hardware and are not used as an accuracy claim.
+        # Diagonal covariance weights for Nav2 fusion.
         odometry.pose.covariance[0] = odometry.pose.covariance[7] = 0.01 + 0.002 * self.distance
         odometry.pose.covariance[14] = 1e3  # Vertical position is unobserved.
         for index in [21, 28, 35]:

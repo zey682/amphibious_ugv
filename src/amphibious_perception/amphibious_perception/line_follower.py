@@ -1,4 +1,4 @@
-"""Ground-plane camera tracking; localization is used only for lap completion."""
+"""Camera-based yellow line follower with TF ground-plane projection."""
 import csv,json,math
 from pathlib import Path
 import cv2
@@ -12,6 +12,7 @@ from nav_msgs.msg import Odometry,Path as RosPath
 from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import String,Float64,Bool
 from tf2_ros import Buffer,TransformListener
+from .common import quaternion_to_rotation_matrix
 
 def yaw(q):return math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
 def wrap(a):return math.atan2(math.sin(a),math.cos(a))
@@ -43,11 +44,8 @@ class LineFollower(Node):
             transform=self.buffer.lookup_transform('base_link',msg.header.frame_id,rclpy.time.Time())
         except Exception:
             self.cmd=Twist();self.state='waiting_for_camera_tf';return
-        q=transform.transform.rotation;tx=transform.transform.translation
-        rotation=np.array([
-            [1-2*(q.y*q.y+q.z*q.z),2*(q.x*q.y-q.z*q.w),2*(q.x*q.z+q.y*q.w)],
-            [2*(q.x*q.y+q.z*q.w),1-2*(q.x*q.x+q.z*q.z),2*(q.y*q.z-q.x*q.w)],
-            [2*(q.x*q.z-q.y*q.w),2*(q.y*q.z+q.x*q.w),1-2*(q.x*q.x+q.y*q.y)]])
+        tx=transform.transform.translation
+        rotation=quaternion_to_rotation_matrix(transform.transform.rotation)
         u=(cols-self.k[2])/self.k[0];v=(rows-self.k[5])/self.k[4]
         rays=rotation@np.vstack((u,v,np.ones_like(u)))
         dx,dz=rays[0],rays[2]

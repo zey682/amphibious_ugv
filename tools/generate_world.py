@@ -52,8 +52,7 @@ else:
  model.find("plugin[@name='amphibious::WaterSystem']/water_bounds").text='1000 1001 1000 1001'
 ET.SubElement(model,'pose').text=' '.join(map(str,spawn))
 if args.sensors:
- # An external view is rendered by Gazebo for the continuous mission recording.
- # It is a passive camera on the moving base, separate from the perception rig.
+ # Passive third-person camera for mission video recording.
  link=model.find("link[@name='base_link']")
  sensor=ET.SubElement(link,'sensor',name='mission_video',type='camera')
  ET.SubElement(sensor,'pose').text='-2.7 -3.0 2.1 0 0.40 0.838'
@@ -62,8 +61,7 @@ if args.sensors:
  camera=ET.SubElement(sensor,'camera');ET.SubElement(camera,'horizontal_fov').text='1.2'
  im=ET.SubElement(camera,'image');ET.SubElement(im,'width').text='960';ET.SubElement(im,'height').text='600';ET.SubElement(im,'format').text='R8G8B8'
  clip=ET.SubElement(camera,'clip');ET.SubElement(clip,'near').text='.05';ET.SubElement(clip,'far').text='180'
-# Explicit SDF materials remain visible after fixed-link reduction and retain the
-# public chassis geometry while distinguishing the course flotation hardware.
+# Explicit SDF materials retain visibility after fixed-link reduction.
 for visual in model.findall('.//visual'):
  name=visual.get('name','')
  color=None
